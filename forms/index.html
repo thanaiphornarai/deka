@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ดาวน์โหลดแบบพิมพ์ศาลแรงงาน แบบพิมพ์ศาลยุติธรรม และแบบคำร้องต่อหน่วยงานด้านแรงงาน ฉบับที่ตรวจเทียบกับต้นฉบับทางการแล้ว จัดทำโดยสำนักงานทนายความและที่ปรึกษากฎหมายพรนารายณ์และเพื่อน">
+<meta property="og:type" content="website">
+<meta property="og:title" content="แบบพิมพ์ศาลและคำร้องคดีแรงงาน">
+<meta property="og:description" content="แบบพิมพ์ศาลแรงงาน แบบพิมพ์ศาลยุติธรรม และแบบคำร้องต่อหน่วยงานด้านแรงงาน ฉบับที่ตรวจเทียบกับต้นฉบับทางการแล้ว">
+<meta property="og:image" content="https://thanaiphornarai.github.io/deka/img/lawyer.jpg">
+<meta property="og:url" content="https://thanaiphornarai.github.io/deka/forms/">
+<meta property="og:locale" content="th_TH">
+<meta name="color-scheme" content="light">
+<title>แบบพิมพ์ศาลและคำร้องคดีแรงงาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
+<style>
+/* หน้าแบบพิมพ์ ใช้ระบบสีเดียวกับคลังคำพิพากษา และล็อกสีสว่างไว้ให้สีสดเท่ากันทุกเครื่อง */
+:root{
+  color-scheme: light;
+  --hero:#050608; --glow:#14558F; --hero-text:#DCE7F2; --hero-muted:#9FB4C9; --sun:#5DA7EC;
+  --ink:#0F1B2A; --paper:#F5F7FA; --surface:#FFFFFF; --line:#E0E5EC; --muted:#566173;
+  --accent:#0B6FB0; --accent-soft:#E3F0FA; --num:#D92B2B; --num-soft:#FFEDED;
+  --amber:#8A5200; --amber-soft:#FFF0D1; --green:#176B3E; --green-soft:#E1F5E9;
+  --g1:#0E9F6E; --g3:#E8590C; --g9:#1C7ED6;
+  --display:"IBM Plex Sans Thai Looped","Sarabun","Leelawadee UI",sans-serif;
+  --body:"IBM Plex Sans Thai Looped","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap>*{min-width:0}
+.g1{--g:var(--g1)} .g3{--g:var(--g3)} .g9{--g:var(--g9)}
+
+/* แถบหัว */
+.top{background:radial-gradient(ellipse 70% 95% at 85% 108%,var(--glow) 0%,#0A2D50 40%,var(--hero) 80%);color:var(--hero-text)}
+.top::after{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--hero),var(--sun) 50%,var(--hero))}
+.top .wrap{padding-block:28px 26px;display:grid;gap:14px}
+.firm{font-family:var(--display);font-weight:700;font-size:clamp(16px,4.2vw,40px);line-height:1.35;color:var(--sun);margin:0}
+.firm a{color:inherit;text-decoration:none}
+.firm span{display:block;white-space:nowrap}
+@media (max-width:480px){.firm span{white-space:normal}}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.nav a{color:var(--hero-text);text-decoration:none;border:1px solid rgba(93,167,236,.55);border-radius:999px;padding:4px 14px;display:inline-block;font-size:15px}
+.nav a:hover{background:rgba(93,167,236,.15)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.8vw,30px);line-height:1.45;margin:4px 0 0;color:#fff;text-wrap:balance}
+h1 .hl{display:inline-block;font-size:1.6em;font-weight:700;line-height:1.3;background:var(--sun);color:var(--hero);padding:.02em .22em 0;margin:0 .14em;border-radius:.16em;vertical-align:-.1em;box-shadow:0 6px 22px rgba(93,167,236,.35)}
+.lede{margin:0;max-width:70ch;font-size:17px;text-wrap:pretty}
+.find{display:flex;margin-top:4px}
+.find input{flex:1;min-width:0;padding:13px 18px;border-radius:14px;border:2px solid var(--sun);background:var(--surface);color:var(--ink);font:inherit;font-size:17px;box-shadow:0 0 0 4px rgba(93,167,236,.18)}
+.stats{font-size:14px;color:var(--hero-muted);display:flex;flex-wrap:wrap;gap:4px 18px}
+.stats b{color:var(--sun);font-size:16px}
+
+/* เนื้อหา */
+main{padding-block:26px 40px;display:grid;gap:30px}
+.notice{background:var(--amber-soft);border:1px solid #F2D49B;border-left:6px solid var(--amber);border-radius:16px;padding:18px 20px}
+.notice h2{margin:0 0 8px;font-family:var(--display);font-size:18px;color:var(--amber)}
+.notice ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.sec h2{font-family:var(--display);font-weight:700;font-size:21px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--g)}
+.sec .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+ul.cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:16px;padding:16px 18px}
+.code{font-family:var(--display);font-weight:700;font-size:18px;color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--surface));border-radius:12px;min-width:78px;text-align:center;padding:10px 8px}
+.code.dim{color:var(--muted);background:var(--paper);font-size:15px}
+.fbody h3{margin:0;font-size:17px;line-height:1.45}
+.use{margin:4px 0 0;font-size:15px}
+.src{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.dl{display:inline-grid;justify-items:center;gap:0;text-decoration:none;background:var(--accent);color:#fff;border-radius:12px;padding:9px 18px;font-weight:600;white-space:nowrap}
+.dl small{font-weight:400;font-size:12.5px;opacity:.9}
+.dl:hover{background:#095C93}
+@media (max-width:640px){.fc{grid-template-columns:auto minmax(0,1fr)}.fc .dl{grid-column:1 / -1;justify-self:stretch}}
+ul.rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+@media (max-width:760px){ul.rows{grid-template-columns:minmax(0,1fr)}}
+.fr{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 8px}
+.no{font-family:var(--display);font-weight:700;color:var(--g9);background:color-mix(in srgb,var(--g9) 10%,var(--surface));border-radius:9px;text-align:center;padding:5px 4px;font-size:15px}
+.nm{font-size:15px;line-height:1.45}
+.dl.sm{display:inline-block;padding:6px 12px;font-size:14px;border-radius:10px}
+.dl.sm small{font-size:12px}
+.tips{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tips h2{margin:0 0 8px;font-family:var(--display);font-size:18px}
+.tips ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.empty{color:var(--muted);font-size:15px}
+footer{background:var(--hero);color:var(--hero-muted);font-size:14px}
+footer .wrap{padding-block:20px}
+footer a{color:var(--sun)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="firm"><a href="https://thanaiphorn.com/" target="_blank" rel="noopener"><span>สำนักงานทนายความและที่ปรึกษากฎหมาย</span><span>พรนารายณ์และเพื่อน</span></a></p>
+    <ul class="nav">
+      <li><a href="../">คลังคำพิพากษาคดีแรงงาน</a></li>
+      <li><a href="https://thanaiphorn.com/" target="_blank" rel="noopener">เว็บไซต์สำนักงาน thanaiphorn.com ↗</a></li>
+    </ul>
+    <h1>แบบพิมพ์<span class="hl">ศาล</span>และคำร้องคดีแรงงาน</h1>
+    <p class="lede">แบบพิมพ์ศาลแรงงาน แบบคำร้องต่อหน่วยงานด้านแรงงาน และแบบพิมพ์ศาลยุติธรรมที่ใช้บ่อยในคดีแรงงาน สำนักงานตรวจเทียบทุกแบบกับต้นฉบับของหน่วยงานผู้ออกแบบแล้ว ดาวน์โหลดเป็นไฟล์ Word เพื่อกรอกข้อความได้ทันที</p>
+    <div class="find"><input id="q" type="search" aria-label="ค้นหาแบบพิมพ์" placeholder="พิมพ์ชื่อหรือเลขแบบ เช่น คำฟ้อง บัญชีพยาน รง.๗" autocomplete="off"></div>
+    <p class="stats"><span><b>37</b> แบบ</span><span>ตรวจเทียบต้นฉบับเมื่อ 4 ธ.ค. 2569</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="notice" aria-labelledby="chg">
+    <h2 id="chg">สิ่งที่แก้ไขจากแบบชุดเดิมของสำนักงาน</h2>
+    <ol>
+      <li>หมายเรียกพยานบุคคล (แบบ ๑๖) และหมายหรือคำสั่งเรียกพยานเอกสารหรือพยานวัตถุ (แบบ ๑๗ และ ๑๘) ใช้คำเตือนระวางโทษตามที่ศาลปรับปรุงแล้ว ผู้ขัดขืนตาม ป.อ. มาตรา ๑๗๐ ระวางโทษปรับไม่เกินหนึ่งหมื่นบาท (แบบเดิมพิมพ์ว่าหนึ่งพันบาท) และผู้เบิกความเท็จตามมาตรา ๑๗๗ หรือ ๑๘๑ ระวางโทษปรับไม่เกินสามแสนบาท (แบบเดิมพิมพ์ว่าสามหมื่นบาท) แบบ ๑๘ ในคดีแพ่งเปลี่ยนจากหมายเรียกเป็นคำสั่งเรียก</li>
+      <li>เลขแบบพิมพ์ศาลแรงงานตรงกับที่ใช้ในปัจจุบัน บันทึกการแต่งตั้งผู้แทนโจทก์เป็น รง.๕ และใบมอบอำนาจให้สมาคมนายจ้างหรือสหภาพแรงงานดำเนินคดีแทนเป็น รง.๗ คำฟ้องคดีแรงงาน (รง.๑) ใช้ฉบับที่ศาลแรงงานกลางออกเมื่อ 3 พ.ค. 2567</li>
+      <li>คำร้อง คำแถลง และคำขอ รวมเป็นแบบ ๗ แบบเดียวตามแบบพิมพ์ศาลชุดปัจจุบัน และแบบ ๗ กับแบบ ๑๑ คำให้การจำเลย มีช่อง “ข้าพเจ้ารอฟังคำสั่งอยู่ ถ้าไม่รอให้ถือว่าทราบแล้ว” ส่วนแบบ ๙ ใบแต่งทนายความ ใช้ถ้อยคำเรื่องอำนาจทนายความตามฉบับปรับปรุง</li>
+    </ol>
+  </section>
+
+  <section class="sec g1" aria-labelledby="s1">
+    <h2 id="s1">แบบพิมพ์ศาลแรงงาน</h2>
+    <p class="sub">แบบที่มีเลข รง. ใช้เฉพาะในศาลแรงงาน</p>
+    <ul class="cards">
+<li class="fc g1" data-k="รง.๑ คำฟ้องคดีแรงงาน ใช้ยื่นฟ้องต่อศาลแรงงาน มีช่องเลือกฐานสิทธิตามกฎหมายและคำขอท้ายคำฟ้องคดีแรงงานในแบบเดียวกัน">
+  <span class="code">รง.๑</span>
+  <div class="fbody"><h3>คำฟ้องคดีแรงงาน</h3><p class="use">ใช้ยื่นฟ้องต่อศาลแรงงาน มีช่องเลือกฐานสิทธิตามกฎหมายและคำขอท้ายคำฟ้องคดีแรงงานในแบบเดียวกัน</p><p class="src">ที่มา: ศาลแรงงานกลาง ฉบับวันที่ 3 พ.ค. 2567 สำนักงานลบตัวอักษรที่พิมพ์เกินในต้นฉบับหนึ่งจุด</p></div>
+  <a class="dl" href="files/%E0%B8%A3%E0%B8%871%20%E0%B8%84%E0%B8%B3%E0%B8%9F%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B9%81%E0%B8%A3%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99.docx" download="รง1 คำฟ้องคดีแรงงาน.docx"><span>ดาวน์โหลด</span><small>Word · 108 KB</small></a>
+</li>
+<li class="fc g1" data-k="รง.๒ คำร้องคดีแรงงาน ใช้ในคดีแรงงานที่เริ่มต้นด้วยคำร้อง ซึ่งแบบระบุคู่ความฝ่ายที่ยื่นเป็นผู้ร้อง">
+  <span class="code">รง.๒</span>
+  <div class="fbody"><h3>คำร้องคดีแรงงาน</h3><p class="use">ใช้ในคดีแรงงานที่เริ่มต้นด้วยคำร้อง ซึ่งแบบระบุคู่ความฝ่ายที่ยื่นเป็นผู้ร้อง</p><p class="src">ที่มา: ศาลแรงงานกลาง ฉบับวันที่ 14 มี.ค. 2560</p></div>
+  <a class="dl" href="files/%E0%B8%A3%E0%B8%872%20%E0%B8%84%E0%B8%B3%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B9%81%E0%B8%A3%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99.doc" download="รง2 คำร้องคดีแรงงาน.doc"><span>ดาวน์โหลด</span><small>Word · 116 KB</small></a>
+</li>
+<li class="fc g1" data-k="รง.๕ บันทึกการแต่งตั้งผู้แทนโจทก์ ใช้เมื่อโจทก์หลายคนแต่งตั้งโจทก์ด้วยกันเป็นผู้แทนดำเนินคดีตามมาตรา 35 พ.ร.บ.จัดตั้งศาลแรงงานฯ">
+  <span class="code">รง.๕</span>
+  <div class="fbody"><h3>บันทึกการแต่งตั้งผู้แทนโจทก์</h3><p class="use">ใช้เมื่อโจทก์หลายคนแต่งตั้งโจทก์ด้วยกันเป็นผู้แทนดำเนินคดีตามมาตรา 35 พ.ร.บ.จัดตั้งศาลแรงงานฯ</p><p class="src">ที่มา: ศาลแรงงานกลาง ฉบับวันที่ 26 ต.ค. 2559 แทนแบบเดิมที่ติดเลข รง.๗</p></div>
+  <a class="dl" href="files/%E0%B8%A3%E0%B8%875%20%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B6%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%95%E0%B9%88%E0%B8%87%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%81%E0%B8%97%E0%B8%99%E0%B9%82%E0%B8%88%E0%B8%97%E0%B8%81%E0%B9%8C.doc" download="รง5 บันทึกการแต่งตั้งผู้แทนโจทก์.doc"><span>ดาวน์โหลด</span><small>Word · 134 KB</small></a>
+</li>
+<li class="fc g1" data-k="รง.๗ ใบมอบอำนาจให้สมาคมนายจ้างหรือสหภาพแรงงานดำเนินคดีแทน ใช้มอบอำนาจให้สมาคมนายจ้างหรือสหภาพแรงงานที่ตนเป็นสมาชิก หรือพนักงานเจ้าหน้าที่ ดำเนินคดีแทนตามมาตรา 36">
+  <span class="code">รง.๗</span>
+  <div class="fbody"><h3>ใบมอบอำนาจให้สมาคมนายจ้างหรือสหภาพแรงงานดำเนินคดีแทน</h3><p class="use">ใช้มอบอำนาจให้สมาคมนายจ้างหรือสหภาพแรงงานที่ตนเป็นสมาชิก หรือพนักงานเจ้าหน้าที่ ดำเนินคดีแทนตามมาตรา 36</p><p class="src">ที่มา: แบบของสำนักงาน ปรับเลขแบบเป็น รง.๗ ตามข้อกำหนดศาลแรงงานฯ พ.ศ. 2556 ข้อ 51 เนื้อความระบุกฎหมายคุ้มครองแรงงานและแรงงานสัมพันธ์ตามมาตรา 36</p></div>
+  <a class="dl" href="files/%E0%B8%A3%E0%B8%877%20%E0%B9%83%E0%B8%9A%E0%B8%A1%E0%B8%AD%E0%B8%9A%E0%B8%AD%E0%B8%B3%E0%B8%99%E0%B8%B2%E0%B8%88%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%AA%E0%B8%A1%E0%B8%B2%E0%B8%84%E0%B8%A1%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%AB%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B9%81%E0%B8%A3%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B9%81%E0%B8%97%E0%B8%99.docx" download="รง7 ใบมอบอำนาจให้สมาคมนายจ้างหรือสหภาพแรงงานดำเนินคดีแทน.docx"><span>ดาวน์โหลด</span><small>Word · 14 KB</small></a>
+</li>
+    </ul>
+  </section>
+
+  <section class="sec g3" aria-labelledby="s2">
+    <h2 id="s2">แบบคำร้องต่อหน่วยงานด้านแรงงานและแบบอื่น</h2>
+    <p class="sub">ใช้ยื่นต่อพนักงานตรวจแรงงาน คณะกรรมการแรงงานสัมพันธ์ และสถานีตำรวจ ก่อนหรือแทนการฟ้องคดี</p>
+    <ul class="cards">
+<li class="fc g3" data-k="คร.๗ คำร้องต่อพนักงานตรวจแรงงาน ใช้ร้องให้พนักงานตรวจแรงงานสั่งให้นายจ้างจ่ายเงินตาม พ.ร.บ.คุ้มครองแรงงาน (มาตรา 123) ยื่นได้ที่สำนักงานสวัสดิการและคุ้มครองแรงงานในพื้นที่">
+  <span class="code">คร.๗</span>
+  <div class="fbody"><h3>คำร้องต่อพนักงานตรวจแรงงาน</h3><p class="use">ใช้ร้องให้พนักงานตรวจแรงงานสั่งให้นายจ้างจ่ายเงินตาม พ.ร.บ.คุ้มครองแรงงาน (มาตรา 123) ยื่นได้ที่สำนักงานสวัสดิการและคุ้มครองแรงงานในพื้นที่</p><p class="src">ที่มา: แบบของกรมสวัสดิการและคุ้มครองแรงงาน รูปแบบตรงกับที่สำนักงานสวัสดิการและคุ้มครองแรงงานจังหวัดภูเก็ตใช้ในตัวอย่างการกรอกคำร้อง ปี 2565</p></div>
+  <a class="dl" href="files/%E0%B8%84%E0%B8%A37%20%E0%B8%84%E0%B8%B3%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%9E%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B9%81%E0%B8%A3%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99.doc" download="คร7 คำร้องต่อพนักงานตรวจแรงงาน.doc"><span>ดาวน์โหลด</span><small>Word · 54 KB</small></a>
+</li>
+<li class="fc g3" data-k="ครส.๑ คำร้องกล่าวหาการกระทำอันไม่เป็นธรรม ใช้ยื่นต่อคณะกรรมการแรงงานสัมพันธ์ กรณีถูกกระทำอันไม่เป็นธรรมตามมาตรา 121–123 พ.ร.บ.แรงงานสัมพันธ์ ต้องยื่นภายใน 60 วันนับแต่วันที่มีการฝ่าฝืน (มาตรา 124)">
+  <span class="code">ครส.๑</span>
+  <div class="fbody"><h3>คำร้องกล่าวหาการกระทำอันไม่เป็นธรรม</h3><p class="use">ใช้ยื่นต่อคณะกรรมการแรงงานสัมพันธ์ กรณีถูกกระทำอันไม่เป็นธรรมตามมาตรา 121–123 พ.ร.บ.แรงงานสัมพันธ์ ต้องยื่นภายใน 60 วันนับแต่วันที่มีการฝ่าฝืน (มาตรา 124)</p><p class="src">ที่มา: แบบพิมพ์ ครส.๑ ที่สำนักงานเผยแพร่</p></div>
+  <a class="dl" href="files/%E0%B8%84%E0%B8%A3%E0%B8%AA1%20%E0%B8%84%E0%B8%B3%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%A5%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AB%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B3%E0%B8%AD%E0%B8%B1%E0%B8%99%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1.doc" download="ครส1 คำร้องกล่าวหาการกระทำอันไม่เป็นธรรม.doc"><span>ดาวน์โหลด</span><small>Word · 60 KB</small></a>
+</li>
+<li class="fc g3" data-k=" หนังสือแจ้งการชุมนุมสาธารณะ ใช้แจ้งหัวหน้าสถานีตำรวจแห่งท้องที่ก่อนเริ่มการชุมนุมไม่น้อยกว่า 24 ชั่วโมง ตาม พ.ร.บ.การชุมนุมสาธารณะ พ.ศ. 2558">
+  <span class="code dim">แบบ</span>
+  <div class="fbody"><h3>หนังสือแจ้งการชุมนุมสาธารณะ</h3><p class="use">ใช้แจ้งหัวหน้าสถานีตำรวจแห่งท้องที่ก่อนเริ่มการชุมนุมไม่น้อยกว่า 24 ชั่วโมง ตาม พ.ร.บ.การชุมนุมสาธารณะ พ.ศ. 2558</p><p class="src">ที่มา: แบบที่สำนักงานเผยแพร่</p></div>
+  <a class="dl" href="files/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%99%E0%B8%B8%E0%B8%A1%E0%B8%AA%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%B0.pdf" download="หนังสือแจ้งการชุมนุมสาธารณะ.pdf"><span>ดาวน์โหลด</span><small>PDF · 55 KB</small></a>
+</li>
+    </ul>
+  </section>
+
+  <section class="sec g9" aria-labelledby="s3">
+    <h2 id="s3">แบบพิมพ์ศาลยุติธรรม</h2>
+    <p class="sub">ชุดแบบพิมพ์ศาลที่สำนักงานศาลยุติธรรมเผยแพร่ ไฟล์ปรับปรุงล่าสุด 18 มี.ค. 2568 ใช้ได้ทั้งในศาลแรงงานและศาลอื่น เรียงตามเลขแบบ</p>
+    <ul class="rows">
+<li class="fr" data-k="แบบ ๔ คำฟ้อง"><span class="no">๔</span><span class="nm">คำฟ้อง</span><a class="dl sm" href="files/04%20%E0%B8%84%E0%B8%B3%E0%B8%9F%E0%B9%89%E0%B8%AD%E0%B8%87.doc" download="04 คำฟ้อง.doc">ดาวน์โหลด <small>70 KB</small></a></li>
+<li class="fr" data-k="แบบ ๕ คำขอท้ายคำฟ้องแพ่ง"><span class="no">๕</span><span class="nm">คำขอท้ายคำฟ้องแพ่ง</span><a class="dl sm" href="files/05%20%E0%B8%84%E0%B8%B3%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%84%E0%B8%B3%E0%B8%9F%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%9E%E0%B9%88%E0%B8%87.doc" download="05 คำขอท้ายคำฟ้องแพ่ง.doc">ดาวน์โหลด <small>38 KB</small></a></li>
+<li class="fr" data-k="แบบ ๖ คำขอท้ายคำฟ้องอาญา"><span class="no">๖</span><span class="nm">คำขอท้ายคำฟ้องอาญา</span><a class="dl sm" href="files/06%20%E0%B8%84%E0%B8%B3%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%84%E0%B8%B3%E0%B8%9F%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%8D%E0%B8%B2.doc" download="06 คำขอท้ายคำฟ้องอาญา.doc">ดาวน์โหลด <small>41 KB</small></a></li>
+<li class="fr" data-k="แบบ ๗ คำร้อง / คำแถลง / คำขอ"><span class="no">๗</span><span class="nm">คำร้อง / คำแถลง / คำขอ</span><a class="dl sm" href="files/07%20%E0%B8%84%E0%B8%B3%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%87%20%E0%B8%84%E0%B8%B3%E0%B9%81%E0%B8%96%E0%B8%A5%E0%B8%87%20%E0%B8%84%E0%B8%B3%E0%B8%82%E0%B8%AD.doc" download="07 คำร้อง คำแถลง คำขอ.doc">ดาวน์โหลด <small>70 KB</small></a></li>
+<li class="fr" data-k="แบบ ๘ บัญชีทรัพย์"><span class="no">๘</span><span class="nm">บัญชีทรัพย์</span><a class="dl sm" href="files/08%20%E0%B8%9A%E0%B8%B1%E0%B8%8D%E0%B8%8A%E0%B8%B5%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%9E%E0%B8%A2%E0%B9%8C.doc" download="08 บัญชีทรัพย์.doc">ดาวน์โหลด <small>58 KB</small></a></li>
+<li class="fr" data-k="แบบ ๙ ใบแต่งทนายความ"><span class="no">๙</span><span class="nm">ใบแต่งทนายความ</span><a class="dl sm" href="files/09%20%E0%B9%83%E0%B8%9A%E0%B9%81%E0%B8%95%E0%B9%88%E0%B8%87%E0%B8%97%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1.doc" download="09 ใบแต่งทนายความ.doc">ดาวน์โหลด <small>70 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๐ ใบมอบฉันทะ"><span class="no">๑๐</span><span class="nm">ใบมอบฉันทะ</span><a class="dl sm" href="files/10%20%E0%B9%83%E0%B8%9A%E0%B8%A1%E0%B8%AD%E0%B8%9A%E0%B8%89%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B0.doc" download="10 ใบมอบฉันทะ.doc">ดาวน์โหลด <small>56 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๑ คำให้การจำเลย"><span class="no">๑๑</span><span class="nm">คำให้การจำเลย</span><a class="dl sm" href="files/11%20%E0%B8%84%E0%B8%B3%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%B3%E0%B9%80%E0%B8%A5%E0%B8%A2.doc" download="11 คำให้การจำเลย.doc">ดาวน์โหลด <small>70 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๒ หมายเรียกคดีมโนสาเร่หรือคดีไม่มีข้อยุ่งยาก"><span class="no">๑๒</span><span class="nm">หมายเรียกคดีมโนสาเร่หรือคดีไม่มีข้อยุ่งยาก</span><a class="dl sm" href="files/12%20%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%81%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B8%A1%E0%B9%82%E0%B8%99%E0%B8%AA%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B9%88%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%A2%E0%B8%B2%E0%B8%81.doc" download="12 หมายเรียกคดีมโนสาเร่หรือคดีไม่มีข้อยุ่งยาก.doc">ดาวน์โหลด <small>62 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๓ หมายเรียกคดีแพ่งสามัญ"><span class="no">๑๓</span><span class="nm">หมายเรียกคดีแพ่งสามัญ</span><a class="dl sm" href="files/13%20%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%81%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B9%81%E0%B8%9E%E0%B9%88%E0%B8%87%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%B1%E0%B8%8D.doc" download="13 หมายเรียกคดีแพ่งสามัญ.doc">ดาวน์โหลด <small>60 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๔ หมายเรียกคดีอาญา"><span class="no">๑๔</span><span class="nm">หมายเรียกคดีอาญา</span><a class="dl sm" href="files/14%20%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%81%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B8%AD%E0%B8%B2%E0%B8%8D%E0%B8%B2.doc" download="14 หมายเรียกคดีอาญา.doc">ดาวน์โหลด <small>60 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๕ บัญชีพยาน"><span class="no">๑๕</span><span class="nm">บัญชีพยาน</span><a class="dl sm" href="files/15%20%E0%B8%9A%E0%B8%B1%E0%B8%8D%E0%B8%8A%E0%B8%B5%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%99.doc" download="15 บัญชีพยาน.doc">ดาวน์โหลด <small>70 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๕ ทวิ บัญชีพยาน (ทวิ)"><span class="no">๑๕ ทวิ</span><span class="nm">บัญชีพยาน (ทวิ)</span><a class="dl sm" href="files/15%E0%B8%97%E0%B8%A7%E0%B8%B4%20%E0%B8%9A%E0%B8%B1%E0%B8%8D%E0%B8%8A%E0%B8%B5%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%99.doc" download="15ทวิ บัญชีพยาน.doc">ดาวน์โหลด <small>52 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๖ หมายเรียกพยานบุคคล"><span class="no">๑๖</span><span class="nm">หมายเรียกพยานบุคคล</span><a class="dl sm" href="files/16%20%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%81%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%84%E0%B8%A5.doc" download="16 หมายเรียกพยานบุคคล.doc">ดาวน์โหลด <small>78 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๗ หมายเรียกพยานเอกสารหรือพยานวัตถุ (คดีอาญา)"><span class="no">๑๗</span><span class="nm">หมายเรียกพยานเอกสารหรือพยานวัตถุ (คดีอาญา)</span><a class="dl sm" href="files/17%20%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%81%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%96%E0%B8%B8%20%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B8%AD%E0%B8%B2%E0%B8%8D%E0%B8%B2.doc" download="17 หมายเรียกพยานเอกสารหรือพยานวัตถุ คดีอาญา.doc">ดาวน์โหลด <small>68 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๘ คำสั่งเรียกพยานเอกสารหรือพยานวัตถุ (คดีแพ่ง)"><span class="no">๑๘</span><span class="nm">คำสั่งเรียกพยานเอกสารหรือพยานวัตถุ (คดีแพ่ง)</span><a class="dl sm" href="files/18%20%E0%B8%84%E0%B8%B3%E0%B8%AA%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%81%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%96%E0%B8%B8%20%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B9%81%E0%B8%9E%E0%B9%88%E0%B8%87.doc" download="18 คำสั่งเรียกพยานเอกสารหรือพยานวัตถุ คดีแพ่ง.doc">ดาวน์โหลด <small>62 KB</small></a></li>
+<li class="fr" data-k="แบบ ๑๙ ตรี หมายนัดไต่สวนมูลฟ้อง"><span class="no">๑๙ ตรี</span><span class="nm">หมายนัดไต่สวนมูลฟ้อง</span><a class="dl sm" href="files/19%E0%B8%95%E0%B8%A3%E0%B8%B5%20%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%99%E0%B8%B1%E0%B8%94%E0%B9%84%E0%B8%95%E0%B9%88%E0%B8%AA%E0%B8%A7%E0%B8%99%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%9F%E0%B9%89%E0%B8%AD%E0%B8%87.doc" download="19ตรี หมายนัดไต่สวนมูลฟ้อง.doc">ดาวน์โหลด <small>58 KB</small></a></li>
+<li class="fr" data-k="แบบ ๒๑ คำเบิกความพยาน"><span class="no">๒๑</span><span class="nm">คำเบิกความพยาน</span><a class="dl sm" href="files/21%20%E0%B8%84%E0%B8%B3%E0%B9%80%E0%B8%9A%E0%B8%B4%E0%B8%81%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%99.doc" download="21 คำเบิกความพยาน.doc">ดาวน์โหลด <small>59 KB</small></a></li>
+<li class="fr" data-k="แบบ ๒๑ ทวิ บันทึกถ้อยคำแทนการซักถามพยาน"><span class="no">๒๑ ทวิ</span><span class="nm">บันทึกถ้อยคำแทนการซักถามพยาน</span><a class="dl sm" href="files/21%E0%B8%97%E0%B8%A7%E0%B8%B4%20%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B6%E0%B8%81%E0%B8%96%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%84%E0%B8%B3%E0%B9%81%E0%B8%97%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%8B%E0%B8%B1%E0%B8%81%E0%B8%96%E0%B8%B2%E0%B8%A1%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%99.doc" download="21ทวิ บันทึกถ้อยคำแทนการซักถามพยาน.doc">ดาวน์โหลด <small>58 KB</small></a></li>
+<li class="fr" data-k="แบบ ๒๒ รายงานกระบวนพิจารณา"><span class="no">๒๒</span><span class="nm">รายงานกระบวนพิจารณา</span><a class="dl sm" href="files/22%20%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%A7%E0%B8%99%E0%B8%9E%E0%B8%B4%E0%B8%88%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%B2.doc" download="22 รายงานกระบวนพิจารณา.doc">ดาวน์โหลด <small>54 KB</small></a></li>
+<li class="fr" data-k="แบบ ๒๙ สัญญาประนีประนอมยอมความ"><span class="no">๒๙</span><span class="nm">สัญญาประนีประนอมยอมความ</span><a class="dl sm" href="files/29%20%E0%B8%AA%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B2%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%99%E0%B8%B5%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%99%E0%B8%AD%E0%B8%A1%E0%B8%A2%E0%B8%AD%E0%B8%A1%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1.doc" download="29 สัญญาประนีประนอมยอมความ.doc">ดาวน์โหลด <small>56 KB</small></a></li>
+<li class="fr" data-k="แบบ ๓๒ อุทธรณ์"><span class="no">๓๒</span><span class="nm">อุทธรณ์</span><a class="dl sm" href="files/32%20%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%A3%E0%B8%93%E0%B9%8C.doc" download="32 อุทธรณ์.doc">ดาวน์โหลด <small>62 KB</small></a></li>
+<li class="fr" data-k="แบบ ๓๓ ท้ายอุทธรณ์"><span class="no">๓๓</span><span class="nm">ท้ายอุทธรณ์</span><a class="dl sm" href="files/33%20%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%A3%E0%B8%93%E0%B9%8C.doc" download="33 ท้ายอุทธรณ์.doc">ดาวน์โหลด <small>36 KB</small></a></li>
+<li class="fr" data-k="แบบ ๓๔ คำแก้อุทธรณ์"><span class="no">๓๔</span><span class="nm">คำแก้อุทธรณ์</span><a class="dl sm" href="files/34%20%E0%B8%84%E0%B8%B3%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%A3%E0%B8%93%E0%B9%8C.doc" download="34 คำแก้อุทธรณ์.doc">ดาวน์โหลด <small>59 KB</small></a></li>
+<li class="fr" data-k="แบบ ๓๕ ท้ายคำแก้อุทธรณ์"><span class="no">๓๕</span><span class="nm">ท้ายคำแก้อุทธรณ์</span><a class="dl sm" href="files/35%20%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%84%E0%B8%B3%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%A3%E0%B8%93%E0%B9%8C.doc" download="35 ท้ายคำแก้อุทธรณ์.doc">ดาวน์โหลด <small>36 KB</small></a></li>
+<li class="fr" data-k="แบบ ๓๖ ฎีกา"><span class="no">๓๖</span><span class="nm">ฎีกา</span><a class="dl sm" href="files/36%20%E0%B8%8E%E0%B8%B5%E0%B8%81%E0%B8%B2.doc" download="36 ฎีกา.doc">ดาวน์โหลด <small>61 KB</small></a></li>
+<li class="fr" data-k="แบบ ๓๗ ท้ายฎีกา"><span class="no">๓๗</span><span class="nm">ท้ายฎีกา</span><a class="dl sm" href="files/37%20%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%8E%E0%B8%B5%E0%B8%81%E0%B8%B2.doc" download="37 ท้ายฎีกา.doc">ดาวน์โหลด <small>36 KB</small></a></li>
+<li class="fr" data-k="แบบ ๓๘ คำแก้ฎีกา"><span class="no">๓๘</span><span class="nm">คำแก้ฎีกา</span><a class="dl sm" href="files/38%20%E0%B8%84%E0%B8%B3%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%8E%E0%B8%B5%E0%B8%81%E0%B8%B2.doc" download="38 คำแก้ฎีกา.doc">ดาวน์โหลด <small>56 KB</small></a></li>
+<li class="fr" data-k="แบบ ๓๙ ท้ายคำแก้ฎีกา"><span class="no">๓๙</span><span class="nm">ท้ายคำแก้ฎีกา</span><a class="dl sm" href="files/39%20%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%84%E0%B8%B3%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%8E%E0%B8%B5%E0%B8%81%E0%B8%B2.doc" download="39 ท้ายคำแก้ฎีกา.doc">ดาวน์โหลด <small>36 KB</small></a></li>
+<li class="fr" data-k="แบบ ๔๐ ก. แผ่นต่อสำหรับเขียนข้อความเพิ่ม"><span class="no">๔๐ ก.</span><span class="nm">แผ่นต่อสำหรับเขียนข้อความเพิ่ม</span><a class="dl sm" href="files/40%E0%B8%81%20%E0%B9%81%E0%B8%9C%E0%B9%88%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%AD.doc" download="40ก แผ่นต่อ.doc">ดาวน์โหลด <small>33 KB</small></a></li>
+    </ul>
+  </section>
+
+  <p class="empty" id="empty" hidden>ไม่พบแบบที่ตรงกับคำค้น ลองพิมพ์คำที่สั้นลง หรือเลขแบบอย่างเดียว</p>
+
+  <section class="tips" aria-labelledby="s4">
+    <h2 id="s4">ข้อแนะนำในการใช้</h2>
+    <ul>
+      <li>แบบพิมพ์ศาลจัดหน้าด้วยฟอนต์ TH SarabunPSK หรือ TH Sarabun New หากเครื่องไม่มีฟอนต์นี้ ระยะบรรทัดและเส้นประอาจคลาดเคลื่อน ควรติดตั้งฟอนต์ก่อนกรอกและพิมพ์บนกระดาษ A4</li>
+      <li>ก่อนยื่นจริง ควรตรวจกับศาลหรือหน่วยงานที่จะยื่นว่ามีแบบฉบับใหม่กว่านี้หรือไม่ ดูต้นฉบับได้ที่ <a href="https://www.coj.go.th/th/content/category/detail/id/6/cid/21/iid/67" target="_blank" rel="noopener">แบบพิมพ์ศาลของสำนักงานศาลยุติธรรม ↗</a> และ <a href="https://lbc.coj.go.th/th/content/category/index/id/2765" target="_blank" rel="noopener">แบบพิมพ์ของศาลแรงงานกลาง ↗</a></li>
+      <li>แบบพิมพ์เป็นเพียงโครงของเอกสาร ข้อเท็จจริงและคำขอในคำฟ้องหรือคำร้องต้องเขียนให้ตรงกับเรื่องของตน หากไม่แน่ใจ ปรึกษาทนายความ สหภาพแรงงาน หรือสำนักงานสวัสดิการและคุ้มครองแรงงานในพื้นที่</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">สำนักงานทนายความและที่ปรึกษากฎหมายพรนารายณ์และเพื่อน · <a href="https://thanaiphorn.com/" target="_blank" rel="noopener">thanaiphorn.com</a> · <a href="../">คลังคำพิพากษาคดีแรงงาน</a></div>
+</footer>
+
+<script>
+(function(){
+  var q=document.getElementById('q'), items=[].slice.call(document.querySelectorAll('[data-k]')), empty=document.getElementById('empty');
+  var secs=[].slice.call(document.querySelectorAll('.sec'));
+  var thai='๐๑๒๓๔๕๖๗๘๙';
+  function norm(s){return s.toLowerCase().replace(/[๐-๙]/g,function(d){return String(thai.indexOf(d));}).replace(/[\s.()\/]+/g,'');}
+  items.forEach(function(li){li._k=norm(li.getAttribute('data-k'));});
+  q.addEventListener('input',function(){
+    var t=norm(q.value), n=0;
+    items.forEach(function(li){var ok=!t||li._k.indexOf(t)>-1; li.hidden=!ok; if(ok)n++;});
+    secs.forEach(function(s){s.hidden=!s.querySelector('[data-k]:not([hidden])');});
+    empty.hidden=n>0;
+  });
+})();
+</script>
+</body>
+</html>
