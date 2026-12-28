@@ -54,6 +54,9 @@ for g in TAX:
         t['g']=g['g']; t['c']=[c for c in C if t['id'] in (c.get('issues') or [])]
         if len(t['c'])>=5: items.append(t)
 ORG={"@type":"LegalService","name":"สำนักงานทนายความและที่ปรึกษากฎหมายพรนารายณ์และเพื่อน","url":"https://www.thanaiphorn.com/","telephone":"+66813424263"}
+W='https://www.thanaiphorn.com/'
+ART=[(W+'content.php?type=2&amp;id=953','ฟ้องศาลแรงงานภาค 1 สระบุรี ต้องเตรียมอะไร'),(W+'content.php?type=2&amp;id=948','ถูกให้เซ็นใบลาออก ยังมีสิทธิอะไร'),(W+'content.php?type=4&amp;id=951','กองทุนสงเคราะห์ลูกจ้าง เริ่มหักเงิน 1 มกราคม 2570'),(W+'content.php?type=4&amp;id=952','บำนาญประกันสังคมสูตรใหม่ (CARE)'),(W+'content.php?type=4&amp;id=950','เพดานค่าจ้างประกันสังคม 17,500 บาท'),(W+'content.php?type=4&amp;id=949','ค่าจ้างขั้นต่ำที่ใช้อยู่ปัจจุบัน'),(W+'service.php','บริการของสำนักงาน')]
+ARTS='<h2 class="s">บทความจากสำนักงานทนายความพรนารายณ์และเพื่อน</h2><ul class="t">'+''.join(f'<li><a href="{u}">{x}</a></li>' for u,x in ART)+'</ul>'
 def nav(x): return '<ul class="t">'+''.join(f'<li><a href="../{k["id"]}/">{e(T(k))}</a></li>' for k in x)+'</ul>'
 for t in items:
     n=len(t['c']); h=T(t)
@@ -69,6 +72,7 @@ for t in items:
 {L}
 <div class="box"><h2>ต้องการปรึกษาเรื่องของท่าน</h2><p>คำพิพากษาแต่ละเรื่องตัดสินตามข้อเท็จจริงของคดีนั้น ควรเตรียมสัญญาจ้าง สลิปเงินเดือน และหนังสือเลิกจ้างไว้ให้พร้อมก่อนติดต่อสำนักงาน</p><p><a class="go" href="tel:0813424263">โทร 081-3424263</a><a class="go b" href="https://www.thanaiphorn.com/contact.php">ที่ตั้งและอีเมลสำนักงาน</a></p></div>
 {f'<h2 class="s">ประเด็นอื่นในหมวด {e(t["g"])}</h2>'+nav(same) if same else ''}
+{ARTS}
 <p><a href="../">ดูทุกประเด็น</a></p>
 </main>'''
     page('topic/'+t['id'],title,desc,body,{"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":desc,"inLanguage":"th","url":B+'topic/'+t['id']+'/',"publisher":ORG})
@@ -76,7 +80,7 @@ gs=[]
 for g in TAX:
     k=[t for t in items if t['g']==g['g']]
     if k: gs.append(f'<h2 class="s">{e(g["g"])}</h2><ul class="t">'+''.join(f'<li><a href="{t["id"]}/">{e(T(t))}</a> <span class="m">{len(t["c"])} เรื่อง</span></li>' for t in k)+'</ul>')
-page('topic','รวมประเด็นคดีแรงงาน เลิกจ้าง ค่าชดเชย ค่าจ้าง สหภาพแรงงาน | คลังคำพิพากษาคดีแรงงาน',f'สารบัญคำพิพากษาคดีแรงงาน {len(C):,} เรื่อง แยกตามประเด็น {len(items)} ประเด็น เช่น เลิกจ้างไม่เป็นธรรม ค่าชดเชย ค่าล่วงเวลา ย้ายงาน และสหภาพแรงงาน',f'<header><div class="w"><a href="../">คลังคำพิพากษาคดีแรงงาน</a><h1>รวมประเด็นคดีแรงงาน</h1><p>เลือกประเด็นที่ตรงกับปัญหาของท่าน เพื่ออ่านสรุปแนวคำพิพากษา</p></div></header><main class="w">'+''.join(gs)+'</main>',{"@context":"https://schema.org","@type":"CollectionPage","name":"รวมประเด็นคดีแรงงาน","inLanguage":"th","url":B+'topic/',"publisher":ORG})
+page('topic','รวมประเด็นคดีแรงงาน เลิกจ้าง ค่าชดเชย ค่าจ้าง สหภาพแรงงาน | คลังคำพิพากษาคดีแรงงาน',f'สารบัญคำพิพากษาคดีแรงงาน {len(C):,} เรื่อง แยกตามประเด็น {len(items)} ประเด็น เช่น เลิกจ้างไม่เป็นธรรม ค่าชดเชย ค่าล่วงเวลา ย้ายงาน และสหภาพแรงงาน',f'<header><div class="w"><a href="../">คลังคำพิพากษาคดีแรงงาน</a><h1>รวมประเด็นคดีแรงงาน</h1><p>เลือกประเด็นที่ตรงกับปัญหาของท่าน เพื่ออ่านสรุปแนวคำพิพากษา</p></div></header><main class="w">'+''.join(gs)+ARTS+'</main>',{"@context":"https://schema.org","@type":"CollectionPage","name":"รวมประเด็นคดีแรงงาน","inLanguage":"th","url":B+'topic/',"publisher":ORG})
 # ลิงก์ในหน้าแรก (Google ตามไปได้โดยไม่ต้องรันสคริปต์)
 a,b='<!--topics-->','<!--/topics-->'
 blk=a+'<section class="topiclinks" aria-label="อ่านตามประเด็น"><div class="wrap"><h2>อ่านสรุปตามประเด็น</h2><p>'+' · '.join(f'<a href="topic/{t["id"]}/">{e(T(t))}</a>' for t in sorted((x for x in items if x['id'] in POP),key=lambda x:POP.index(x['id'])))+f' · <a href="topic/"><b>ดูครบ {len(items)} ประเด็น</b></a></p></div></section>'+b
