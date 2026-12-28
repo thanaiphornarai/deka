@@ -15,7 +15,7 @@ nav{{position:absolute;top:110px;left:84px;right:84px;display:flex;gap:10px}}u{{
 b{{font-size:{54*z:.0f}px;color:{k};line-height:1.4}}h1{{font-size:{(112 if h>w else 104)*z:.0f}px;line-height:1.38;color:{hc};font-weight:700;text-wrap:balance}}
 p{{font-size:{64*z:.0f}px;line-height:1.55;color:{pc};text-wrap:balance}}footer{{position:absolute;left:84px;right:84px;bottom:330px;font-size:36px;line-height:1.5;color:{pc};border-top:3px solid {k};padding-top:22px}}
 .li{{display:flex;gap:30px;align-items:center;font-size:61px;line-height:1.4;font-weight:700;color:{hc}}}.li i{{flex:none;width:92px;height:92px;border-radius:50%;background:{k};color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center}}</style>
-{'' if h>w else "<style>main{right:430px!important}img{position:absolute;right:56px;top:110px;height:580px;width:390px;object-fit:cover;border:10px solid #fff;border-radius:22px}</style><img src='https://www.thanaiphorn.com/files/banner-thanaiphorn-2026-12.jpg'>"}<nav>{bar}</nav><main><b>{s['k']}</b>{body}</main>{src}"""
+{'' if h>w else "<style>main{left:210px!important;right:210px!important;padding:0!important;align-items:center;text-align:center}main{gap:22px!important}main b{font-size:46px!important}h1{font-size:106px!important;line-height:1.3!important}p{font-size:46px!important}</style>"}<nav>{bar}</nav><main><b>{s['k']}</b>{body}</main>{src}"""
 with sync_playwright() as p:
     exe='/usr/bin/google-chrome'; b=p.chromium.launch(**({'executable_path':exe} if os.path.exists(exe) else {}),args=['--no-sandbox'])
     for i,s in enumerate(S):
