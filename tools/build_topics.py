@@ -89,4 +89,5 @@ open('index.html','w',encoding='utf8').write(src)
 d=datetime.date.today().isoformat()
 U=['','forms/','topic/']+['topic/'+t['id']+'/' for t in items]
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{d}</lastmod></url>\n' for u in U)+'</urlset>\n')
+open('sitemap-topics.txt','w').write('\n'.join(B+u for u in U)+'\n')
 print(len(items),'topics',len(U),'urls')
