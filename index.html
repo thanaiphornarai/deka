@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://thanaiphornarai.github.io/deka/">
 <meta property="og:locale" content="th_TH">
 <meta name="color-scheme" content="light">
-<title>คลังคำพิพากษาคดีแรงงาน</title>
+<title>คลังคำพิพากษาคดีแรงงาน ค้นฎีกาแรงงานตามประเด็น | ทนายพรนารายณ์และเพื่อน</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap">
@@ -316,6 +316,15 @@ fieldset.field{border:1px solid var(--line);border-radius:10px;padding:10px 12px
 .foot{font-size:13.5px;color:var(--hero-muted);max-width:82ch;margin:6px 0 0}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom, 0px) + 18px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:5}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ask{background:#E7F2FC;border-top:4px solid #5DA7EC;margin-top:28px;font-size:16px}
+.ask .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding-block:20px}
+.ask p{margin:0;flex:1 1 420px;color:#0F1B2A}
+.ask b{display:block;font-size:18px}
+.ask .askgo{flex:0 1 auto;display:flex;flex-wrap:wrap;gap:10px}
+.ask a{display:inline-block;padding:9px 20px;border-radius:999px;border:1px solid #14558F;color:#14558F;font-weight:600;text-decoration:none}
+.ask a:first-child{background:#14558F;color:#fff}
+.ask a:hover{text-decoration:underline}
+@media print{.ask{display:none}}
 </style>
 </head>
 <body>
@@ -324,7 +333,7 @@ fieldset.field{border:1px solid var(--line);border-radius:10px;padding:10px 12px
 <header class="top">
   <div class="wrap">
     <p class="firm"><a href="https://thanaiphorn.com/" target="_blank" rel="noopener" title="ไปที่เว็บไซต์สำนักงาน thanaiphorn.com"><span>สำนักงานทนายความและที่ปรึกษากฎหมาย</span><span>พรนารายณ์และเพื่อน</span></a></p>
-    <p class="firmlink"><a href="https://thanaiphorn.com/" target="_blank" rel="noopener">เว็บไซต์สำนักงาน thanaiphorn.com ↗</a> <a href="forms/">แบบพิมพ์ศาลและคำร้องคดีแรงงาน</a></p>
+    <p class="firmlink"><a href="https://thanaiphorn.com/" target="_blank" rel="noopener">เว็บไซต์สำนักงาน thanaiphorn.com ↗</a> <a href="forms/">แบบพิมพ์ศาลและคำร้องคดีแรงงาน</a> <a href="https://www.thanaiphorn.com/contact.php" target="_blank" rel="noopener">ติดต่อสำนักงาน</a></p>
     <div class="herohead"><div style="display:grid;gap:12px;min-width:0">
     <h1>คลัง<span class="hl">คำพิพากษา</span>คดีแรงงาน</h1>
     <p class="lede">เลือกประเด็นปัญหาหรือพิมพ์คำค้น เพื่ออ่านสรุปหลักกฎหมายจากคำพิพากษาศาลฎีกาและศาลอุทธรณ์คดีชำนัญพิเศษ และเปิดเอกสารที่ใช้สรุปของแต่ละเรื่อง ใช้ได้ฟรีทุกเรื่อง ไม่ต้องสมัครสมาชิก และไม่จำกัดจำนวนครั้ง</p>
@@ -386,6 +395,13 @@ fieldset.field{border:1px solid var(--line);border-radius:10px;padding:10px 12px
     <div class="cases" id="cases"></div>
   </main>
 </div>
+
+<section class="ask" aria-label="ติดต่อสำนักงาน">
+  <div class="wrap">
+    <p><b>คำพิพากษาแต่ละเรื่องตัดสินตามข้อเท็จจริงของคดีนั้น</b>หากต้องการปรึกษาเรื่องของท่าน ติดต่อสำนักงานทนายความพรนารายณ์และเพื่อน จังหวัดสระบุรี เวลา 09.30–17.30 น. และเตรียมสัญญาจ้าง สลิปเงินเดือน และหนังสือเลิกจ้างไว้ให้พร้อม</p>
+    <p class="askgo"><a href="tel:0813424263">โทร 081-3424263</a><a href="https://www.thanaiphorn.com/contact.php" target="_blank" rel="noopener">ที่ตั้งและอีเมลสำนักงาน</a></p>
+  </div>
+</section>
 
 <footer class="sources-band">
   <div class="wrap sources">

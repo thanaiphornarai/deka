@@ -89,6 +89,15 @@ ul.rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 footer{background:var(--hero);color:var(--hero-muted);font-size:14px}
 footer .wrap{padding-block:20px}
 footer a{color:var(--sun)}
+.ask{background:#E7F2FC;border-top:4px solid #5DA7EC;margin-top:28px;font-size:16px}
+.ask .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding-block:20px}
+.ask p{margin:0;flex:1 1 420px;color:#0F1B2A}
+.ask b{display:block;font-size:18px}
+.ask .askgo{flex:0 1 auto;display:flex;flex-wrap:wrap;gap:10px}
+.ask a{display:inline-block;padding:9px 20px;border-radius:999px;border:1px solid #14558F;color:#14558F;font-weight:600;text-decoration:none}
+.ask a:first-child{background:#14558F;color:#fff}
+.ask a:hover{text-decoration:underline}
+@media print{.ask{display:none}}
 </style>
 </head>
 <body>
@@ -98,6 +107,7 @@ footer a{color:var(--sun)}
     <ul class="nav">
       <li><a href="../">คลังคำพิพากษาคดีแรงงาน</a></li>
       <li><a href="https://thanaiphorn.com/" target="_blank" rel="noopener">เว็บไซต์สำนักงาน thanaiphorn.com ↗</a></li>
+      <li><a href="https://www.thanaiphorn.com/contact.php" target="_blank" rel="noopener">ติดต่อสำนักงาน</a></li>
     </ul>
     <h1>แบบพิมพ์<span class="hl">ศาล</span>และคำร้องคดีแรงงาน</h1>
     <p class="lede">แบบพิมพ์ศาลแรงงาน แบบคำร้องต่อหน่วยงานด้านแรงงาน และแบบพิมพ์ศาลยุติธรรมที่ใช้บ่อยในคดีแรงงาน สำนักงานตรวจเทียบทุกแบบกับต้นฉบับของหน่วยงานผู้ออกแบบแล้ว ดาวน์โหลดเป็นไฟล์ Word เพื่อกรอกข้อความได้ทันที</p>
@@ -204,6 +214,13 @@ footer a{color:var(--sun)}
     </ul>
   </section>
 </main>
+
+<section class="ask" aria-label="ติดต่อสำนักงาน">
+  <div class="wrap">
+    <p><b>แบบพิมพ์ต้องกรอกให้ตรงกับข้อเท็จจริงของแต่ละเรื่อง</b>หากต้องการปรึกษาเรื่องของท่าน ติดต่อสำนักงานทนายความพรนารายณ์และเพื่อน จังหวัดสระบุรี เวลา 09.30–17.30 น. และเตรียมสัญญาจ้าง สลิปเงินเดือน และหนังสือเลิกจ้างไว้ให้พร้อม</p>
+    <p class="askgo"><a href="tel:0813424263">โทร 081-3424263</a><a href="https://www.thanaiphorn.com/contact.php" target="_blank" rel="noopener">ที่ตั้งและอีเมลสำนักงาน</a></p>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">สำนักงานทนายความและที่ปรึกษากฎหมายพรนารายณ์และเพื่อน · <a href="https://thanaiphorn.com/" target="_blank" rel="noopener">thanaiphorn.com</a> · <a href="../">คลังคำพิพากษาคดีแรงงาน</a></div>
