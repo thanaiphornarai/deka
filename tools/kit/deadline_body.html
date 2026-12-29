@@ -1,0 +1,21 @@
+<header class="hero"><div class="w"><div>
+<h1><span>เหลือกี่วัน</span> <span>ก่อนหมดสิทธิ</span></h1>
+<p class="in">เลือกเรื่องที่เกิดขึ้น ใส่วันที่ แล้วดูว่าต้องไปที่ไหน ภายในวันไหน และเก็บอะไรไว้</p>
+<form onsubmit="return false">
+<div class="fl"><label class="l" for="ev">เกิดอะไรขึ้น</label><select id="ev"></select></div>
+<div class="fl"><label class="l" for="dd" id="dl">วันที่</label><div class="dt3"><select id="dd" aria-label="วัน"></select><select id="mm" aria-label="เดือน"></select><select id="yy" aria-label="ปี พ.ศ."></select></div></div>
+<div class="fl" id="f2" hidden><label class="l" for="dy2" id="dl2">วันที่</label><div class="dt3"><select id="dy2" aria-label="วัน"></select><select id="m2" aria-label="เดือน"></select><select id="y2" aria-label="ปี พ.ศ."></select></div></div>
+<p class="fut" id="fut" hidden>วันที่ใส่ยังไม่ถึง ตรวจอีกครั้ง</p>
+</form></div>
+<div><div class="cal" id="cal"><img src="{IMG}3d-cal.webp" alt="" width="900" height="945"><div class="pg" id="cm"></div><div class="pg" id="cd"></div><div class="pg" id="cw"></div></div><p class="cl" id="cl" aria-live="polite"></p></div>
+</div></header>
+<main>
+<section class="w"><h2>ทุกกำหนดของเรื่องนี้</h2><p class="m">เรียงจากเรื่องที่หมดก่อน</p><ol class="ls" id="ls"></ol></section>
+<div class="kb"><div class="w"><h2>เก็บอะไรไว้ เมื่อ<span id="kt"></span></h2><p id="kn" style="margin:0"></p><ul class="ks" id="ks"></ul><button type="button" class="go" id="pr">พิมพ์หน้านี้</button><p class="m" style="color:inherit">ที่ติ๊กไว้จะจำอยู่ในเครื่องนี้เท่านั้น สำนักงานไม่เห็น</p></div></div>
+<section class="w tx"><h2>นับวันอย่างไร</h2>
+<p><b>วันแรกไม่นับ</b> ได้รับคำสั่งวันที่ 8 มีเวลา 30 วัน ให้เริ่มนับวันที่ 9 (ป.พ.พ. มาตรา 193/3)</p>
+<p><b>วันสุดท้ายตรงวันหยุด</b> การยื่นศาลหรือหน่วยราชการ ทำได้ในวันทำการถัดไป (มาตรา 193/8) เรื่องอื่น เช่น แจ้งความหรือส่งหนังสือถึงนายจ้าง อย่ารอ ศาลฎีกาเคยวินิจฉัยเรื่องการฟ้องศาลไว้ใน <a href="{BASE}case/sc-2942-2545/">ฎีกา 2942/2545</a> หน้านี้รู้เฉพาะวันเสาร์อาทิตย์ ไม่รู้วันหยุดราชการ</p>
+<p><b>จุดเริ่มนับของแต่ละเรื่องไม่เหมือนกัน</b> บางเรื่องนับจากวันที่ได้รับหนังสือ บางเรื่องนับจากวันที่รู้ ถ้าไม่แน่ใจ ให้ใช้วันที่เก่าที่สุด</p>
+<p><b>อย่ารอวันสุดท้าย</b> วันในหน้านี้ใช้วางแผน ไม่ใช่คำรับรองว่ายื่นวันนั้นแล้วทัน</p>
+<p style="margin-top:18px"><a class="go s" href="{BASE}forms/">แบบคำร้องและคำฟ้อง</a><a class="go s" href="{BASE}calc/">คำนวณเงินที่ควรได้</a><a class="go s" href="{BASE}topic/">ดูคดีที่คล้ายกัน</a></p></section>
+</main>

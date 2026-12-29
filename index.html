@@ -364,7 +364,8 @@ h1,.btn,.qgo,.redno,.srct,.booktile b,.ask b,.ask a{font-family:var(--display);f
 .srccard:nth-child(2){--g:var(--sky)}.srccard:nth-child(6){--g:#FF8E72}
 .foot{font-size:15px}.pvbar{color:#fff}.pvbar button.pvclose{color:var(--ink)}
 @media(max-width:760px){.tree{padding-right:0}.hd{font-size:14.5px}.hd .wrap{gap:0 16px}.hd a:first-child{width:100%}.main{padding-block:26px 40px}.lookup,.panel{padding:20px 18px}.redno{font-size:23px}.srcgrid,.booktiles{gap:10px}}
-@media print{.hd,.topiclinks{display:none}}
+.t3{border-bottom:3px solid var(--ink)}.t3 .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px;padding-block:14px}.t3 a{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.5}.t3 img{width:78px;height:auto;flex:none}.t3 b{display:block;font:700 21px/1.4 "Anuphan",sans-serif}.t3 a:hover b{text-decoration:underline}@media(max-width:860px){.t3 .wrap{grid-template-columns:1fr;gap:2px;padding-block:10px}.t3 img{width:56px}.t3 b{font-size:19px}}
+@media print{.hd,.topiclinks,.t3{display:none}}
 /* หัวแบบแชต */
 .top{background:#2447FF;color:#fff}.top::after{content:none}.top .duo{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:24px 60px;align-items:center;padding-block:48px 52px}
 .top h1{color:#fff;font-weight:700;font-size:clamp(38px,5.4vw,66px);line-height:1.24;letter-spacing:-.01em}h1 span{display:block;white-space:nowrap}.lede{font-size:clamp(17px,1.7vw,20px);line-height:1.7;margin:12px 0 24px;max-width:30em}
@@ -403,6 +404,11 @@ h1,.btn,.qgo,.redno,.srct,.booktile b,.ask b,.ask a{font-family:var(--display);f
     </section>
   </div>
 </header>
+<nav class="t3" aria-label="เครื่องมือ"><div class="wrap">
+<a href="deadline/"><img src="img/3d-cal.webp" alt="" width="84" height="88" loading="lazy"><span><b>เหลือกี่วันก่อนหมดสิทธิ</b>ใส่วันที่เกิดเรื่อง</span></a>
+<a href="calc/"><img src="img/3d-pig.webp" alt="" width="84" height="84" loading="lazy"><span><b>ควรได้เงินเท่าไร</b>ค่าชดเชย โอที บำนาญ</span></a>
+<a href="union/"><img src="img/3d-mega.webp" alt="" width="84" height="84" loading="lazy"><span><b>ยื่นข้อเรียกร้องให้ถูกขั้น</b>พร้อมแบบหนังสือสหภาพ</span></a>
+</div></nav>
 
 <div class="wrap main">
   <nav class="tree" aria-label="ประเด็นปัญหา">

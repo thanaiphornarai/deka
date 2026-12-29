@@ -55,7 +55,7 @@ def page(path,title,desc,body,ld,css=None):
 </html>
 '''))
 shutil.rmtree('topic',ignore_errors=True)
-import sys; sys.path.insert(0,'tools'); import build_cases as K, guides
+import sys; sys.path.insert(0,'tools'); import build_cases as K, guides, kit_pages as KP
 shutil.copy('tools/page.css','page.css')
 GC={g['g']:K.PAL[i%len(K.PAL)] for i,g in enumerate(TAX)}
 items=[]
@@ -79,7 +79,7 @@ for t in items:
     body=f'''{K.hd('../../')}<header style="--c:{GC[t['g']]}"><div class="w"><a href="../">ทุกประเด็น</a><h1>{e(h)}</h1><p>{e(t['q'])}</p></div></header>
 <main style="--c:{GC[t['g']]}"><div class="w">
 {guides.html(t['id'],find,K.slug,K.tiny,e)}
-<div class="box"><p><b>กฎหมายที่เกี่ยวข้อง</b> {e(t['law'])}</p><p><b>คำพิพากษาในประเด็นนี้</b> {n} เรื่อง{f' ฉบับสรุป 25 เรื่องแรกเรียงจากคำพิพากษาประชุมใหญ่และเรื่องล่าสุด ส่วนที่เหลือเปิดอ่านได้จากรายการท้ายหน้า' if n>25 else ''}</p><p><a class="go b" href="../../#{t['id']}">ดูทั้งหมดและค้นต่อในคลัง</a><a class="go b" href="../../calc/">คำนวณค่าชดเชยและค่าล่วงเวลา</a></p></div>
+<div class="box"><p><b>กฎหมายที่เกี่ยวข้อง</b> {e(t['law'])}</p><p><b>คำพิพากษาในประเด็นนี้</b> {n} เรื่อง{f' ฉบับสรุป 25 เรื่องแรกเรียงจากคำพิพากษาประชุมใหญ่และเรื่องล่าสุด ส่วนที่เหลือเปิดอ่านได้จากรายการท้ายหน้า' if n>25 else ''}</p><p><a class="go b" href="../../#{t['id']}">ดูทั้งหมดและค้นต่อในคลัง</a><a class="go b" href="../../calc/">คำนวณค่าชดเชยและค่าล่วงเวลา</a>{KP.btn(t['id'])}</p></div>
 <h2 class="s">สรุปคำพิพากษา</h2>
 {L}
 {'<h2 class="s">เรื่องอื่นในประเด็นนี้</h2><ul class="l">'+''.join(f'<li><a href="../../case/{K.slug(c)}/"><span class="no">{e(K.tiny(c))}</span><span>{e(K.cut(c["facts"] or c["holding"],120))}</span></a></li>' for c in sorted((c for c in t['c'] if c not in top),key=lambda c:-yr(c)))+'</ul>' if n>25 else ''}
@@ -106,7 +106,8 @@ if 'rel="canonical"' not in src: src=src.replace('<title>',f'<link rel="canonica
 open('index.html','w',encoding='utf8').write(src)
 d=datetime.date.today().isoformat()
 CU=K.build(C,items,page,e,name,yr,T,B,ORG,GC,POP)
-U=['','calc/','forms/','topic/']+['topic/'+t['id']+'/' for t in items]+CU
+KP.build(B,ORG,e)
+U=['','calc/','deadline/','union/','forms/','topic/']+['topic/'+t['id']+'/' for t in items]+CU
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{d}</lastmod></url>\n' for u in U)+'</urlset>\n')
 open('sitemap-topics.txt','w').write('\n'.join(B+u for u in U)+'\n')
 print(len(items),'topics',len(U),'urls')
