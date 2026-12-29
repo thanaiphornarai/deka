@@ -23,8 +23,8 @@ def name(c):
     k=c['kind']+' ' if c['court']=='spc' and c.get('kind') in('ร','วร') else ''
     return f"{p} {k}{c['number']}"+(' (ประชุมใหญ่)' if c.get('plenary') else '')
 # ชื่อหน้าที่ใช้คำแบบที่คนทั่วไปค้น (ประเด็นที่ไม่อยู่ในรายการใช้ชื่อเดิมในคลัง)
-H={'unfair-dismissal':'เลิกจ้างไม่เป็นธรรม ศาลดูเหตุอันสมควรอย่างไร','rd-resign':'ถูกบีบให้ลาออก ข่มขู่ให้เซ็นใบลาออก หรือขอถอนใบลาออก','notice':'สินจ้างแทนการบอกกล่าวล่วงหน้า (ค่าตกใจ)','wd-unpaid':'นายจ้างไม่จ่ายค่าจ้าง ค้างจ่ายค่าจ้าง','overtime':'ค่าล่วงเวลา (โอที) และค่าทำงานในวันหยุด','warning':'หนังสือเตือนลูกจ้าง ต้องมีอะไรจึงใช้ได้','transfer-job':'นายจ้างสั่งย้ายงาน ย้ายสถานที่ทำงาน','sev-abandon':'ขาดงาน 3 วัน ละทิ้งหน้าที่ ไม่ได้ค่าชดเชยหรือไม่','sev-other':'นายจ้างไม่ระบุเหตุในหนังสือเลิกจ้าง และหลักทั่วไปตามมาตรา 119','unfair-labour-practice':'การกระทำอันไม่เป็นธรรม ถูกกลั่นแกล้งเพราะสหภาพแรงงาน','retirement':'เกษียณอายุ ได้ค่าชดเชยหรือไม่','temporary-closure':'หยุดกิจการชั่วคราว จ่ายร้อยละ 75 และการปิดกิจการ','resign-or-dismiss':'การกระทำใดเป็นการเลิกจ้าง','ud-economic':'เลิกจ้างเพราะขาดทุน หรือลดคน','sev-dishonest':'เลิกจ้างเพราะทุจริตต่อหน้าที่ หรือทำผิดอาญาต่อนายจ้าง','sev-rules-serious':'ฝ่าฝืนข้อบังคับกรณีร้ายแรง เลิกจ้างได้โดยไม่ต้องเตือน','inspector-order':'ฟ้องเพิกถอนคำสั่งพนักงานตรวจแรงงาน ภายใน 30 วัน','fixed-term':'สัญญาจ้างมีกำหนดระยะเวลา และการทดลองงาน','non-compete':'ห้ามทำงานกับคู่แข่ง และความลับทางการค้า','bonus-welfare':'โบนัส ลูกจ้างเรียกร้องได้เมื่อใด'}
-POP=['unfair-dismissal','rd-resign','notice','wd-unpaid','overtime','warning','transfer-job','sev-abandon','sev-dishonest','sev-rules-serious','ud-economic','fixed-term','retirement','temporary-closure','bonus-welfare','unfair-labour-practice','inspector-order','non-compete']
+H={'pregnancy':'ท้องแล้วถูกเลิกจ้าง และสิทธิลาคลอด 120 วัน','sexual-harassment':'ถูกคุกคามทางเพศในที่ทำงาน ทำอะไรได้บ้าง','platform-rider':'ไรเดอร์และคนขับรถรับเที่ยว เป็นลูกจ้างหรือไม่','covid':'คดีช่วงโควิด อะไรจบแล้ว อะไรยังใช้ได้','unfair-dismissal':'เลิกจ้างไม่เป็นธรรม ศาลดูเหตุอันสมควรอย่างไร','rd-resign':'ถูกบีบให้ลาออก ข่มขู่ให้เซ็นใบลาออก หรือขอถอนใบลาออก','notice':'สินจ้างแทนการบอกกล่าวล่วงหน้า (ค่าตกใจ)','wd-unpaid':'นายจ้างไม่จ่ายค่าจ้าง ค้างจ่ายค่าจ้าง','overtime':'ค่าล่วงเวลา (โอที) และค่าทำงานในวันหยุด','warning':'หนังสือเตือนลูกจ้าง ต้องมีอะไรจึงใช้ได้','transfer-job':'นายจ้างสั่งย้ายงาน ย้ายสถานที่ทำงาน','sev-abandon':'ขาดงาน 3 วัน ละทิ้งหน้าที่ ไม่ได้ค่าชดเชยหรือไม่','sev-other':'นายจ้างไม่ระบุเหตุในหนังสือเลิกจ้าง และหลักทั่วไปตามมาตรา 119','unfair-labour-practice':'การกระทำอันไม่เป็นธรรม ถูกกลั่นแกล้งเพราะสหภาพแรงงาน','retirement':'เกษียณอายุ ได้ค่าชดเชยหรือไม่','temporary-closure':'หยุดกิจการชั่วคราว จ่ายร้อยละ 75 และการปิดกิจการ','resign-or-dismiss':'การกระทำใดเป็นการเลิกจ้าง','ud-economic':'เลิกจ้างเพราะขาดทุน หรือลดคน','sev-dishonest':'เลิกจ้างเพราะทุจริตต่อหน้าที่ หรือทำผิดอาญาต่อนายจ้าง','sev-rules-serious':'ฝ่าฝืนข้อบังคับกรณีร้ายแรง เลิกจ้างได้โดยไม่ต้องเตือน','inspector-order':'ฟ้องเพิกถอนคำสั่งพนักงานตรวจแรงงาน ภายใน 30 วัน','fixed-term':'สัญญาจ้างมีกำหนดระยะเวลา และการทดลองงาน','non-compete':'ห้ามทำงานกับคู่แข่ง และความลับทางการค้า','bonus-welfare':'โบนัส ลูกจ้างเรียกร้องได้เมื่อใด'}
+POP=['unfair-dismissal','rd-resign','notice','wd-unpaid','overtime','pregnancy','sexual-harassment','platform-rider','warning','transfer-job','sev-abandon','sev-dishonest','ud-economic','fixed-term','retirement','temporary-closure','bonus-welfare','unfair-labour-practice']
 CSS=''':root{color-scheme:only light}*{box-sizing:border-box}body{margin:0;background:#F4F7FB;color:#24364B;font:17px/1.75 "IBM Plex Sans Thai Looped",Tahoma,sans-serif}a{color:#0B5CB5}.w{max-width:860px;margin:0 auto;padding:0 18px}header{background:#0B3A6E;color:#fff;padding:22px 0 26px;border-bottom:4px solid #F5B301}header a{color:#FFE08A}header h1{font-size:29px;line-height:1.45;margin:12px 0 6px}header p{margin:0}.box{background:#fff;border:1px solid #D7E3F0;border-radius:12px;padding:16px 20px;margin:18px 0}.box h2{font-size:18px;line-height:1.55;margin:0 0 6px;color:#0B3A6E}.box p{margin:6px 0}.r{color:#8A2A0B;font-weight:600}.m{color:#5A6B7E;font-size:15px}h2.s{font-size:22px;color:#0B3A6E;margin:30px 0 4px}.go{display:inline-block;background:#B8330F;color:#fff;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:24px;margin:6px 8px 6px 0}.go.b{background:#0B5CB5}ul.t{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 18px}footer{background:#0B3A6E;color:#fff;margin-top:34px;padding:22px 0}footer a{color:#FFE08A}@media(max-width:600px){header h1{font-size:24px}}ul.l{padding-left:20px}ul.l li{margin:8px 0}.y a{display:inline-block;padding:4px 12px;margin:3px;background:#fff;border:1px solid #D7E3F0;border-radius:18px;text-decoration:none}.go.s{border:0;font:inherit;font-weight:600;cursor:pointer;padding:7px 18px}'''
 def page(path,title,desc,body,ld,css=None):
     os.makedirs(path,exist_ok=True)
@@ -55,7 +55,7 @@ def page(path,title,desc,body,ld,css=None):
 </html>
 '''))
 shutil.rmtree('topic',ignore_errors=True)
-import sys; sys.path.insert(0,'tools'); import build_cases as K
+import sys; sys.path.insert(0,'tools'); import build_cases as K, guides
 shutil.copy('tools/page.css','page.css')
 GC={g['g']:K.PAL[i%len(K.PAL)] for i,g in enumerate(TAX)}
 items=[]
@@ -67,16 +67,18 @@ ORG={"@type":"LegalService","name":"สำนักงานทนายคว�
 W='https://www.thanaiphorn.com/'
 ART=[(W+'content.php?type=2&amp;id=953','ฟ้องศาลแรงงานภาค 1 สระบุรี ต้องเตรียมอะไร'),(W+'content.php?type=2&amp;id=948','ถูกให้เซ็นใบลาออก ยังมีสิทธิอะไร'),(W+'content.php?type=4&amp;id=951','กองทุนสงเคราะห์ลูกจ้าง เริ่มหักเงิน 1 มกราคม 2570'),(W+'content.php?type=4&amp;id=952','บำนาญประกันสังคมสูตรใหม่ (CARE)'),(W+'content.php?type=4&amp;id=950','เพดานค่าจ้างประกันสังคม 17,500 บาท'),(W+'content.php?type=4&amp;id=949','ค่าจ้างขั้นต่ำที่ใช้อยู่ปัจจุบัน'),(W+'service.php','บริการของสำนักงาน')]
 ARTS='<h2 class="s">บทความจากสำนักงานทนายความพรนารายณ์และเพื่อน</h2><ul class="t">'+''.join(f'<li><a href="{u}">{x}</a></li>' for u,x in ART)+'</ul>'
+def find(n): return next((c for c in C if c['number']==n),None)
 def nav(x): return '<ul class="t">'+''.join(f'<li><a style="--c:{GC[k["g"]]}" href="../{k["id"]}/">{e(T(k))}</a></li>' for k in x)+'</ul>'
 for t in items:
     n=len(t['c']); h=T(t)
-    top=sorted(t['c'],key=lambda c:(not c.get('plenary'),-yr(c)))[:25]
+    top=sorted(t['c'],key=lambda c:(t['id'] in guides.G and c['issues'][0]!=t['id'],not c.get('plenary'),-yr(c)))[:25]
     title=f'{h} | สรุปคำพิพากษาคดีแรงงาน'
     desc=f'{t["q"]} สรุปแนวคำพิพากษา {n} เรื่อง พร้อมเลขคดีและข้อกฎหมาย {t["law"]}'
     L=''.join(f'''<article class="box"><h2><a href="../../case/{K.slug(c)}/">{e(name(c))}</a></h2><p>{e(c['holding'])}</p>{f'<p class="r">ผล: {e(c["result"])}</p>' if c.get('result') else ''}<p class="m">{e(c['laws'])}{f' · <a href="{e(re.sub("^pdf/","../../pdf/",c.get("full") or c.get("url")))}" target="_blank" rel="noopener">เปิดเอกสารอ้างอิง</a>' if (c.get('full') or c.get('url')) else ''}</p></article>''' for c in top)
     same=[k for k in items if k['g']==t['g'] and k is not t]
     body=f'''{K.hd('../../')}<header style="--c:{GC[t['g']]}"><div class="w"><a href="../">ทุกประเด็น</a><h1>{e(h)}</h1><p>{e(t['q'])}</p></div></header>
 <main style="--c:{GC[t['g']]}"><div class="w">
+{guides.html(t['id'],find,K.slug,K.tiny,e)}
 <div class="box"><p><b>กฎหมายที่เกี่ยวข้อง</b> {e(t['law'])}</p><p><b>คำพิพากษาในประเด็นนี้</b> {n} เรื่อง{f' ฉบับสรุป 25 เรื่องแรกเรียงจากคำพิพากษาประชุมใหญ่และเรื่องล่าสุด ส่วนที่เหลือเปิดอ่านได้จากรายการท้ายหน้า' if n>25 else ''}</p><p><a class="go b" href="../../#{t['id']}">ดูทั้งหมดและค้นต่อในคลัง</a><a class="go b" href="../../calc/">คำนวณค่าชดเชยและค่าล่วงเวลา</a></p></div>
 <h2 class="s">สรุปคำพิพากษา</h2>
 {L}
