@@ -34,7 +34,7 @@ def page(path,title,desc,body,ld,css=None):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{u}">
-<meta property="og:image" content="{B}img/lawyer.jpg">
+<meta property="og:image" content="{B}img/share.jpg">
 <meta property="og:locale" content="th_TH">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700&display=swap">
