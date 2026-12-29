@@ -37,7 +37,7 @@ def page(path,title,desc,body,ld,css=None):
 <meta property="og:image" content="{B}img/share.jpg">
 <meta property="og:locale" content="th_TH">
 <meta name="color-scheme" content="light">
-{'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&text=0123456789.,-&display=swap">' if css=='calc.css' else ''}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700{'&family=Mitr:wght@400;500;600' if css=='calc.css' else ''}&display=swap">
+{'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&text=0123456789.,-%2F&display=swap">' if css else ''}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700{'&family=Mitr:wght@400;500;600' if css else ''}&display=swap">
 {f'<link rel="stylesheet" href="{css}">' if css else '<style>'+CSS+'</style>'}
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace('</','<\\/')}</script>
 </head>
@@ -49,7 +49,8 @@ def page(path,title,desc,body,ld,css=None):
 ''')
 shutil.rmtree('topic',ignore_errors=True)
 import sys; sys.path.insert(0,'tools'); import build_cases as K
-open('page.css','w',encoding='utf8').write(CSS)
+shutil.copy('tools/page.css','page.css')
+GC={g['g']:K.PAL[i%len(K.PAL)] for i,g in enumerate(TAX)}
 items=[]
 for g in TAX:
     for t in g['items']:
@@ -59,7 +60,7 @@ ORG={"@type":"LegalService","name":"สำนักงานทนายคว�
 W='https://www.thanaiphorn.com/'
 ART=[(W+'content.php?type=2&amp;id=953','ฟ้องศาลแรงงานภาค 1 สระบุรี ต้องเตรียมอะไร'),(W+'content.php?type=2&amp;id=948','ถูกให้เซ็นใบลาออก ยังมีสิทธิอะไร'),(W+'content.php?type=4&amp;id=951','กองทุนสงเคราะห์ลูกจ้าง เริ่มหักเงิน 1 มกราคม 2570'),(W+'content.php?type=4&amp;id=952','บำนาญประกันสังคมสูตรใหม่ (CARE)'),(W+'content.php?type=4&amp;id=950','เพดานค่าจ้างประกันสังคม 17,500 บาท'),(W+'content.php?type=4&amp;id=949','ค่าจ้างขั้นต่ำที่ใช้อยู่ปัจจุบัน'),(W+'service.php','บริการของสำนักงาน')]
 ARTS='<h2 class="s">บทความจากสำนักงานทนายความพรนารายณ์และเพื่อน</h2><ul class="t">'+''.join(f'<li><a href="{u}">{x}</a></li>' for u,x in ART)+'</ul>'
-def nav(x): return '<ul class="t">'+''.join(f'<li><a href="../{k["id"]}/">{e(T(k))}</a></li>' for k in x)+'</ul>'
+def nav(x): return '<ul class="t">'+''.join(f'<li><a style="--c:{GC[k["g"]]}" href="../{k["id"]}/">{e(T(k))}</a></li>' for k in x)+'</ul>'
 for t in items:
     n=len(t['c']); h=T(t)
     top=sorted(t['c'],key=lambda c:(not c.get('plenary'),-yr(c)))[:25]
@@ -67,23 +68,23 @@ for t in items:
     desc=f'{t["q"]} สรุปแนวคำพิพากษา {n} เรื่อง พร้อมเลขคดีและข้อกฎหมาย {t["law"]}'
     L=''.join(f'''<article class="box"><h2><a href="../../case/{K.slug(c)}/">{e(name(c))}</a></h2><p>{e(c['holding'])}</p>{f'<p class="r">ผล: {e(c["result"])}</p>' if c.get('result') else ''}<p class="m">{e(c['laws'])}{f' · <a href="{e(re.sub("^pdf/","../../pdf/",c.get("full") or c.get("url")))}" target="_blank" rel="noopener">เปิดเอกสารอ้างอิง</a>' if (c.get('full') or c.get('url')) else ''}</p></article>''' for c in top)
     same=[k for k in items if k['g']==t['g'] and k is not t]
-    body=f'''<header><div class="w"><a href="../../">คลังคำพิพากษาคดีแรงงาน</a> › {e(t['g'])}<h1>{e(h)}</h1><p>{e(t['q'])}</p></div></header>
-<main class="w">
+    body=f'''{K.hd('../../')}<header style="--c:{GC[t['g']]}"><div class="w"><a href="../">ทุกประเด็น</a><h1>{e(h)}</h1><p>{e(t['q'])}</p></div></header>
+<main style="--c:{GC[t['g']]}"><div class="w">
 <div class="box"><p><b>กฎหมายที่เกี่ยวข้อง</b> {e(t['law'])}</p><p><b>คำพิพากษาในประเด็นนี้</b> {n} เรื่อง{f' ฉบับสรุป 25 เรื่องแรกเรียงจากคำพิพากษาประชุมใหญ่และเรื่องล่าสุด ส่วนที่เหลือเปิดอ่านได้จากรายการท้ายหน้า' if n>25 else ''}</p><p><a class="go b" href="../../#{t['id']}">ดูทั้งหมดและค้นต่อในคลัง</a><a class="go b" href="../../calc/">คำนวณค่าชดเชยและค่าล่วงเวลา</a></p></div>
 <h2 class="s">สรุปคำพิพากษา</h2>
 {L}
-{'<h2 class="s">เรื่องอื่นในประเด็นนี้</h2><ul class="l">'+''.join(f'<li><a href="../../case/{K.slug(c)}/">{e(K.short(c))}</a> <span class="m">{e(K.cut(c["holding"],90))}</span></li>' for c in sorted((c for c in t['c'] if c not in top),key=lambda c:-yr(c)))+'</ul>' if n>25 else ''}
-<div class="box"><h2>ต้องการปรึกษาเรื่องของท่าน</h2><p>คำพิพากษาแต่ละเรื่องตัดสินตามข้อเท็จจริงของคดีนั้น ควรเตรียมสัญญาจ้าง สลิปเงินเดือน และหนังสือเลิกจ้างไว้ให้พร้อมก่อนติดต่อสำนักงาน</p><p><a class="go" href="tel:0813424263">โทร 081-3424263</a><a class="go b" href="https://www.thanaiphorn.com/contact.php">ที่ตั้งและอีเมลสำนักงาน</a></p></div>
+{'<h2 class="s">เรื่องอื่นในประเด็นนี้</h2><ul class="l">'+''.join(f'<li><a href="../../case/{K.slug(c)}/"><span class="no">{e(K.tiny(c))}</span><span>{e(K.cut(c["facts"] or c["holding"],120))}</span></a></li>' for c in sorted((c for c in t['c'] if c not in top),key=lambda c:-yr(c)))+'</ul>' if n>25 else ''}
+
 {f'<h2 class="s">ประเด็นอื่นในหมวด {e(t["g"])}</h2>'+nav(same) if same else ''}
 {ARTS}
 <p><a href="../">ดูทุกประเด็น</a></p>
-</main>'''
-    page('topic/'+t['id'],title,desc,body,{"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":desc,"inLanguage":"th","url":B+'topic/'+t['id']+'/',"publisher":ORG})
+</div>{K.CALL}</main>'''
+    page('topic/'+t['id'],title,desc,body,{"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":desc,"inLanguage":"th","url":B+'topic/'+t['id']+'/',"publisher":ORG},css='../../page.css')
 gs=[]
 for g in TAX:
     k=[t for t in items if t['g']==g['g']]
-    if k: gs.append(f'<h2 class="s">{e(g["g"])}</h2><ul class="t">'+''.join(f'<li><a href="{t["id"]}/">{e(T(t))}</a> <span class="m">{len(t["c"])} เรื่อง</span></li>' for t in k)+'</ul>')
-page('topic','รวมประเด็นคดีแรงงาน เลิกจ้าง ค่าชดเชย ค่าจ้าง สหภาพแรงงาน | คลังคำพิพากษาคดีแรงงาน',f'สารบัญคำพิพากษาคดีแรงงาน {len(C):,} เรื่อง แยกตามประเด็น {len(items)} ประเด็น เช่น เลิกจ้างไม่เป็นธรรม ค่าชดเชย ค่าล่วงเวลา ย้ายงาน และสหภาพแรงงาน',f'<header><div class="w"><a href="../">คลังคำพิพากษาคดีแรงงาน</a><h1>รวมประเด็นคดีแรงงาน</h1><p>เลือกประเด็นที่ตรงกับปัญหาของท่าน เพื่ออ่านสรุปแนวคำพิพากษา</p></div></header><main class="w">'+''.join(gs)+ARTS+'</main>',{"@context":"https://schema.org","@type":"CollectionPage","name":"รวมประเด็นคดีแรงงาน","inLanguage":"th","url":B+'topic/',"publisher":ORG})
+    if k: gs.append(f'<h2 class="s">{e(g["g"])}</h2><ul class="t">'+''.join(f'<li><a style="--c:{GC[g["g"]]}" href="{t["id"]}/">{e(T(t))}<small>{len(t["c"])} คดี</small></a></li>' for t in k)+'</ul>')
+page('topic','รวมประเด็นคดีแรงงาน เลิกจ้าง ค่าชดเชย ค่าจ้าง สหภาพแรงงาน | คลังคำพิพากษาคดีแรงงาน',f'สารบัญคำพิพากษาคดีแรงงาน {len(C):,} เรื่อง แยกตามประเด็น {len(items)} ประเด็น เช่น เลิกจ้างไม่เป็นธรรม ค่าชดเชย ค่าล่วงเวลา ย้ายงาน และสหภาพแรงงาน',K.hd('../')+'<header style="--c:var(--sky)"><div class="w"><h1>เจอปัญหาแบบไหน เลือกอ่านตามเรื่อง</h1><p>รวมประเด็นคดีแรงงานที่ขึ้นศาล พร้อมคำตอบว่าศาลเคยตัดสินไว้อย่างไร</p></div></header><main><div class="w">'+''.join(gs)+ARTS+'</div>'+K.CALL+'</main>',{"@context":"https://schema.org","@type":"CollectionPage","name":"รวมประเด็นคดีแรงงาน","inLanguage":"th","url":B+'topic/',"publisher":ORG},css='../page.css')
 page('calc','คำนวณค่าชดเชยเลิกจ้าง โอที และบำนาญประกันสังคมสูตร CARE | ทนายความคดีแรงงาน','คำนวณค่าชดเชยเลิกจ้างตามมาตรา 118 ค่าบอกกล่าวล่วงหน้า ค่าล่วงเวลา และบำนาญชราภาพประกันสังคมสูตร CARE เทียบสูตรเดิม ใช้ฟรี ไม่ต้องสมัคร',open('tools/calc_body.html',encoding='utf8').read(),{"@context":"https://schema.org","@type":"WebApplication","name":"คำนวณค่าชดเชยเลิกจ้าง โอที และบำนาญประกันสังคม","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"th","url":B+'calc/',"offers":{"@type":"Offer","price":"0","priceCurrency":"THB"},"publisher":ORG},css='calc.css')
 # ลิงก์ในหน้าแรก (Google ตามไปได้โดยไม่ต้องรันสคริปต์)
 a,b='<!--topics-->','<!--/topics-->'
@@ -95,7 +96,7 @@ else:
 if 'rel="canonical"' not in src: src=src.replace('<title>',f'<link rel="canonical" href="{B}">\n<title>',1)
 open('index.html','w',encoding='utf8').write(src)
 d=datetime.date.today().isoformat()
-CU=K.build(C,items,page,e,name,yr,T,B,ORG,CSS)
+CU=K.build(C,items,page,e,name,yr,T,B,ORG,GC,POP)
 U=['','calc/','forms/','topic/']+['topic/'+t['id']+'/' for t in items]+CU
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{u}</loc><lastmod>{d}</lastmod></url>\n' for u in U)+'</urlset>\n')
 open('sitemap-topics.txt','w').write('\n'.join(B+u for u in U)+'\n')
