@@ -1,43 +1,55 @@
-<style>.f{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}.f label,.f .lb{display:block;font-weight:600;color:#0B3A6E;margin-bottom:4px}.f input[type=text],.f select{font:inherit;padding:8px 10px;border:1px solid #9DB7D3;border-radius:9px;background:#fff;color:#24364B;width:100%}.dt{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:6px}.op label{display:inline-flex;gap:6px;align-items:center;font-weight:400;color:#24364B;margin:4px 16px 0 0}.op input{width:18px;height:18px}.f small{color:#5A6B7E;font-size:14px;line-height:1.5;display:block;margin-top:3px}.rr{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid #D7E3F0}.rr small{display:block;color:#5A6B7E;font-size:14.5px;line-height:1.55}.rr strong{white-space:nowrap;font-size:19px;color:#0B3A6E}.sum{border-top:3px solid #F5B301}.sum strong{font-size:25px;color:#A82E10}.res{background:#FFFBEE;border-color:#F0D68A}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #D7E3F0;padding:8px 6px;text-align:left}th{color:#0B3A6E}[hidden]{display:none!important}ol li,.box ul li{margin:5px 0}@media(max-width:620px){.f{grid-template-columns:1fr}.rr strong{font-size:17px}.sum strong{font-size:21px}}.em body{background:transparent}.em header,.em footer,.em .ne{display:none!important}.em .w{max-width:none;padding:1px 0}.em .box{margin:0}.em .eg{display:grid;gap:16px}.eo{display:none}.em .eo{display:block}@media(min-width:860px){.em .eg{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}</style><script>if(/[?&]em=1/.test(location.search))document.documentElement.className="em"</script>
-<header><div class="w"><a href="../">คลังคำพิพากษาคดีแรงงาน</a><h1>คำนวณค่าชดเชยเลิกจ้าง ค่าบอกกล่าวล่วงหน้า และค่าล่วงเวลา</h1><p>กรอกวันเริ่มงาน วันสุดท้ายที่ทำงาน และค่าจ้าง ระบบคำนวณในเครื่องของท่าน ไม่ส่งข้อมูลออกไปที่ใด</p></div></header>
-<main class="w">
-<h2 class="s ne">ถูกเลิกจ้าง ได้เงินเท่าไร</h2>
-<div class="eg"><form id="f1" class="box"><div class="f">
+<script>if(/[?&]em=1/.test(location.search))document.documentElement.className="em"</script>
+<div class="hd"><div class="w"><a href="https://www.thanaiphorn.com/">สำนักงานทนายความพรนารายณ์และเพื่อน</a><a href="../">คลังคำพิพากษาคดีแรงงาน</a></div></div>
+<main>
+<div class="w hero"><h1><span>เงินที่ควรได้</span> <span>เท่าไรกันแน่</span></h1><p>คำนวณค่าชดเชยเลิกจ้าง โอที และบำนาญประกันสังคมสูตร CARE ใส่ตัวเลขของท่าน สลิปพิมพ์คำตอบให้ทันที</p></div>
+<div class="w">
+<div class="tabs" role="tablist" aria-label="เลือกเรื่องที่จะคำนวณ"><button type="button" role="tab" id="t-sev" aria-controls="p-sev" aria-selected="true">ถูกเลิกจ้าง<small>ค่าชดเชย ค่าบอกกล่าวล่วงหน้า</small></button><button type="button" role="tab" id="t-ot" aria-controls="p-ot" aria-selected="false">โอที<small>ค่าล่วงเวลา ทำงานวันหยุด</small></button><button type="button" role="tab" id="t-care" aria-controls="p-care" aria-selected="false">บำนาญ<small>ประกันสังคม สูตร CARE</small></button></div>
+<div class="desk">
+<div id="p-sev" role="tabpanel" aria-labelledby="t-sev" class="gr"><div><form id="f1" class="f">
+<div><label class="l" for="w" id="wl">ค่าจ้างเดือนละ (บาท)</label><input class="big" type="text" id="w" inputmode="decimal" value="15,000"></div>
+<div><span class="lb">รับค่าจ้างแบบ</span><div class="seg"><label><input type="radio" name="ty" value="m" checked><span>รายเดือน</span></label><label><input type="radio" name="ty" value="d"><span>รายวัน</span></label></div></div>
 <div><span class="lb">วันเริ่มทำงาน</span><div class="dt" id="d1"></div></div>
-<div><span class="lb">วันสุดท้ายที่นายจ้างให้ทำงาน</span><div class="dt" id="d2"></div></div>
-<div class="op"><span class="lb">รับค่าจ้างแบบ</span><label><input type="radio" name="ty" value="m" checked>รายเดือน</label><label><input type="radio" name="ty" value="d">รายวัน</label></div>
-<div><label for="w" id="wl">ค่าจ้างเดือนละ (บาท)</label><input type="text" id="w" inputmode="decimal" placeholder="เช่น 18000"><small>รวมเงินประจำตำแหน่งหรือค่าครองชีพที่จ่ายแน่นอนเพื่อตอบแทนการทำงาน</small></div>
-<div id="wdrow" hidden><label for="wd">ทำงานสัปดาห์ละ (วัน)</label><input type="text" id="wd" inputmode="numeric" value="6"></div>
-<div><label for="pay">กำหนดจ่ายค่าจ้าง</label><select id="pay"><option value="m">ทุกสิ้นเดือน</option><option value="h">เดือนละ 2 ครั้ง วันที่ 15 และสิ้นเดือน</option><option value="d">เดือนละครั้ง วันอื่น</option></select><div id="pdrow" hidden><small>จ่ายทุกวันที่</small><input type="text" id="pday" inputmode="numeric" value="25" aria-label="จ่ายทุกวันที่"></div></div>
-<div class="op"><span class="lb">นายจ้างแจ้งล่วงหน้าหรือไม่</span><label><input type="radio" name="nt" value="0" checked>ให้ออกทันที</label><label><input type="radio" name="nt" value="1">แจ้งล่วงหน้า</label></div>
-<div id="d3row" hidden><span class="lb">วันที่ได้รับแจ้งเป็นหนังสือ</span><div class="dt" id="d3"></div></div>
-<div><label for="vac">วันหยุดพักผ่อนที่ยังไม่ได้ใช้ (วัน)</label><input type="text" id="vac" inputmode="decimal" value="0"></div>
-</div></form>
-<div><div class="box res" id="out" aria-live="polite"></div>
-<div class="eo"><p class="m">ตัวเลขประมาณ ใช้เตรียมตัวก่อนเจรจาหรือปรึกษาทนายความ จำนวนจริงขึ้นกับข้อเท็จจริงและเหตุที่เลิกจ้าง ผู้ที่ลาออกเองไม่ได้ค่าชดเชย</p><p><a class="go" href="tel:0813424263">โทรปรึกษา 081-3424263</a><a class="go b" href="./" target="_blank">วิธีคิดและข้อกฎหมาย</a></p></div></div></div>
+<div><span class="lb">วันสุดท้ายที่ได้ทำงาน</span><div class="dt" id="d2"></div></div>
+<div id="wdrow" hidden><label class="l" for="wd">ทำงานสัปดาห์ละกี่วัน</label><input type="text" id="wd" inputmode="numeric" value="6"></div>
+<div><span class="lb">นายจ้างแจ้งล่วงหน้าไหม</span><div class="seg"><label><input type="radio" name="nt" value="0" checked><span>ให้ออกทันที</span></label><label><input type="radio" name="nt" value="1"><span>แจ้งก่อน</span></label></div></div>
+<div id="d3row" hidden><span class="lb">วันที่ได้รับหนังสือแจ้ง</span><div class="dt" id="d3"></div></div>
+<div><label class="l" for="pay">ค่าจ้างออกวันไหน</label><select id="pay"><option value="m">ทุกสิ้นเดือน</option><option value="h">วันที่ 15 และสิ้นเดือน</option><option value="d">วันอื่นของเดือน</option></select><div id="pdrow" hidden><input type="text" id="pday" inputmode="numeric" value="25" aria-label="ค่าจ้างออกทุกวันที่" style="margin-top:6px"></div></div>
+<div><label class="l" for="vac">พักร้อนที่ยังไม่ได้ใช้ (วัน)</label><input type="text" id="vac" inputmode="decimal" value="0"></div>
+</form><p class="hint" style="margin-top:16px">ตัวเลขที่เห็นเป็นตัวอย่าง แก้เป็นของท่านได้เลย คนที่ลาออกเองไม่ได้ค่าชดเชย แต่ถ้าถูกบีบให้เซ็นใบลาออก ผลอาจต่างออกไป</p><div class="act"><a class="go red" href="tel:0813424263">โทรปรึกษา 081-3424263</a><a class="go s" href="../topic/rd-resign/">ถูกบีบให้เซ็นใบลาออก</a></div></div><div class="slip" id="out" aria-live="polite"></div></div>
+<div id="p-ot" role="tabpanel" aria-labelledby="t-ot" class="gr" hidden><div><form id="f2" class="f">
+<div><label class="l" for="w2" id="w2l">ค่าจ้างเดือนละ (บาท)</label><input class="big" type="text" id="w2" inputmode="decimal" value="15,000"></div>
+<div><span class="lb">รับค่าจ้างแบบ</span><div class="seg"><label><input type="radio" name="t2" value="m" checked><span>รายเดือน</span></label><label><input type="radio" name="t2" value="d"><span>รายวัน</span></label></div></div>
+<div><label class="l" for="oa">โอทีวันทำงาน (ชั่วโมง)</label><input type="text" id="oa" inputmode="decimal" value="20"></div>
+<div><label class="l" for="ob">ทำงานวันหยุด (ชั่วโมง)</label><input type="text" id="ob" inputmode="decimal" value="8"></div>
+<div><label class="l" for="oc">โอทีวันหยุด (ชั่วโมง)</label><input type="text" id="oc" inputmode="decimal" value="2"></div>
+<div><label class="l" for="hh">เวลาทำงานปกติวันละ (ชั่วโมง)</label><input type="text" id="hh" inputmode="decimal" value="8"></div>
+</form><p class="hint" style="margin-top:16px">วันหยุดที่ลูกจ้างรายวันได้ค่าจ้างอยู่แล้ว เช่น วันหยุดตามประเพณี ให้จ่ายเพิ่มอีก 1 เท่า ไม่ใช่ 2 เท่า บางตำแหน่งไม่มีสิทธิได้ค่าล่วงเวลาตามมาตรา 65</p><div class="act"><a class="go red" href="tel:0813424263">โทรปรึกษา 081-3424263</a><a class="go s" href="../topic/overtime/">แนวคำพิพากษาเรื่องโอที</a></div></div><div class="slip" id="out2" aria-live="polite"></div></div>
+<div id="p-care" role="tabpanel" aria-labelledby="t-care" class="gr" hidden><div><form id="f3"><p style="margin:0 0 14px"><b>ใส่ประวัติการส่งเงินสมทบเป็นช่วง</b> ดูได้จากแอป SSO Plus หรือเว็บไซต์ สปส. ค่าจ้างเกินเพดานระบบปรับให้เอง</p><div id="rows"></div><button type="button" class="add" id="addr">เพิ่มช่วงที่ส่งเงินสมทบ</button>
+<div class="f" style="margin-top:18px"><div><span class="lb">เริ่มรับบำนาญเดือน</span><div id="pen"></div><p class="hint">อายุครบ 55 ปี และออกจากประกันสังคมแล้ว</p></div><div><label class="l" for="gr">ค่าจ้างเฉลี่ยทั้งระบบโตปีละ (%)</label><input type="text" id="gr" inputmode="decimal" value="2"><p class="hint">เป็นค่าสมมติ สปส. ยังไม่ประกาศตัวเลขจริง</p></div></div></form><div class="act"><a class="go s" href="https://www.thanaiphorn.com/content.php?type=4&amp;id=952">อ่านสรุปสูตร CARE</a></div></div><div class="slip" id="out3" aria-live="polite"></div></div>
+<a class="mini" id="mini" href="#out"></a></div></div>
 <div class="ne">
-<div class="box"><p><b>ตัวเลขนี้เป็นการประมาณ</b> ใช้เตรียมตัวก่อนเจรจาหรือปรึกษาทนายความ จำนวนจริงขึ้นกับข้อเท็จจริง เช่น เงินส่วนใดเป็นค่าจ้าง และเหตุที่เลิกจ้าง ผู้ที่ลาออกเองไม่ได้ค่าชดเชย แต่ถ้าถูกบีบให้เซ็นใบลาออก ผลอาจต่างออกไป</p><p><a class="go" href="tel:0813424263">โทรปรึกษา 081-3424263</a><a class="go b" href="../topic/rd-resign/">ถูกบีบให้เซ็นใบลาออก</a><a class="go b" href="../topic/unfair-dismissal/">เลิกจ้างไม่เป็นธรรม</a></p><p class="sh"></p></div>
-<h2 class="s">ค่าล่วงเวลา (โอที) และค่าทำงานในวันหยุด</h2>
-<form id="f2" class="box"><div class="f">
-<div class="op"><span class="lb">รับค่าจ้างแบบ</span><label><input type="radio" name="t2" value="m" checked>รายเดือน</label><label><input type="radio" name="t2" value="d">รายวัน</label></div>
-<div><label for="w2" id="w2l">ค่าจ้างเดือนละ (บาท)</label><input type="text" id="w2" inputmode="decimal" placeholder="เช่น 15000"></div>
-<div><label for="hh">เวลาทำงานปกติวันละ (ชั่วโมง)</label><input type="text" id="hh" inputmode="decimal" value="8"></div>
-<div><label for="oa">ล่วงเวลาในวันทำงาน (ชั่วโมง)</label><input type="text" id="oa" inputmode="decimal" value="0"></div>
-<div><label for="ob">ทำงานในวันหยุด ในเวลาปกติ (ชั่วโมง)</label><input type="text" id="ob" inputmode="decimal" value="0"></div>
-<div><label for="oc">ล่วงเวลาในวันหยุด (ชั่วโมง)</label><input type="text" id="oc" inputmode="decimal" value="0"></div>
-</div></form>
-<div class="box res" id="out2" aria-live="polite"></div>
-<p class="m">วันหยุดที่ลูกจ้างรายวันมีสิทธิได้รับค่าจ้างอยู่แล้ว เช่น วันหยุดตามประเพณี ให้จ่ายเพิ่มอีก 1 เท่า ไม่ใช่ 2 เท่า ลูกจ้างบางตำแหน่งไม่มีสิทธิได้รับค่าล่วงเวลาตามมาตรา 65</p>
-<h2 class="s">อัตราค่าชดเชยตามมาตรา 118</h2>
-<div class="box"><table><tr><th>ทำงานติดต่อกัน</th><th>ค่าชดเชยไม่น้อยกว่า</th></tr><tr><td>ครบ 120 วัน แต่ไม่ครบ 1 ปี</td><td>ค่าจ้าง 30 วัน</td></tr><tr><td>ครบ 1 ปี แต่ไม่ครบ 3 ปี</td><td>ค่าจ้าง 90 วัน</td></tr><tr><td>ครบ 3 ปี แต่ไม่ครบ 6 ปี</td><td>ค่าจ้าง 180 วัน</td></tr><tr><td>ครบ 6 ปี แต่ไม่ครบ 10 ปี</td><td>ค่าจ้าง 240 วัน</td></tr><tr><td>ครบ 10 ปี แต่ไม่ครบ 20 ปี</td><td>ค่าจ้าง 300 วัน</td></tr><tr><td>ครบ 20 ปีขึ้นไป</td><td>ค่าจ้าง 400 วัน</td></tr></table></div>
-<h2 class="s">เรื่องที่ควรรู้ก่อนใช้ตัวเลข</h2>
-<div class="box"><ul>
-<li><b>สินจ้างแทนการบอกกล่าวล่วงหน้า</b> สัญญาจ้างที่ไม่มีกำหนดเวลา นายจ้างต้องแจ้งเป็นหนังสือเมื่อถึงหรือก่อนวันจ่ายค่าจ้างครั้งหนึ่ง ให้มีผลในวันจ่ายค่าจ้างครั้งถัดไป ถ้าไม่ทำต้องจ่ายค่าจ้างตั้งแต่วันที่ให้ออกจนถึงวันนั้น สัญญาทดลองงานใช้หลักเดียวกัน (มาตรา 17 และ 17/1) <a href="../topic/notice/">ดูแนวคำพิพากษา</a></li>
-<li><b>กรณีที่นายจ้างไม่ต้องจ่ายค่าชดเชย</b> มีเฉพาะที่มาตรา 119 กำหนด เช่น ทุจริตต่อหน้าที่ ฝ่าฝืนข้อบังคับซ้ำคำเตือนเป็นหนังสือ หรือละทิ้งหน้าที่ 3 วันทำงานติดต่อกันโดยไม่มีเหตุอันสมควร <a href="../topic/sev-other/">ดูแนวคำพิพากษา</a></li>
-<li><b>จ่ายช้ามีดอกเบี้ย</b> ค่าชดเชยและสินจ้างแทนการบอกกล่าวล่วงหน้าที่จ่ายไม่ตรงกำหนด นายจ้างต้องเสียดอกเบี้ยร้อยละ 15 ต่อปี (มาตรา 9)</li>
-<li><b>ค่าเสียหายจากการเลิกจ้างไม่เป็นธรรม</b> เป็นเงินอีกก้อนหนึ่ง ศาลแรงงานกำหนดให้ตามข้อเท็จจริงของแต่ละคดี ไม่มีสูตรตายตัว <a href="../topic/unfair-dismissal/">ดูแนวคำพิพากษา</a></li>
-<li><b>เกษียณอายุ</b> ถือเป็นการเลิกจ้าง ลูกจ้างได้ค่าชดเชยตามอายุงาน (มาตรา 118/1) <a href="../topic/retirement/">ดูแนวคำพิพากษา</a></li>
-<li><b>ผู้ที่ไม่อยู่ในเกณฑ์นี้</b> ได้แก่ ข้าราชการ ลูกจ้างของรัฐวิสาหกิจ และลูกจ้างตามสัญญาที่มีกำหนดระยะเวลาแน่นอนตามเงื่อนไขของมาตรา 118 วรรคสาม</li>
-</ul><p class="m">อ้างอิง: พระราชบัญญัติคุ้มครองแรงงาน พ.ศ. 2541 และที่แก้ไขเพิ่มเติม มาตรา 9, 17, 17/1, 61–63, 65, 67, 68, 118, 118/1 และ 119</p></div>
-<p><a href="../topic/">ดูสรุปคำพิพากษาทุกประเด็น</a> · <a href="../forms/">แบบคำฟ้องและแบบพิมพ์ศาล</a> · <a href="https://www.thanaiphorn.com/">เว็บไซต์สำนักงาน</a></p>
-</div></main><script src="calc.js" defer></script><script src="../share.js" defer></script>
+<section class="b w for-sev"><h2>ยิ่งอยู่นาน บันไดยิ่งสูง</h2><p class="lead">ค่าชดเชยตามมาตรา 118 ขึ้นเป็นขั้นตามอายุงาน ขาดไปวันเดียวก็ยังอยู่ขั้นเดิม ขั้นที่มีกรอบคือขั้นของท่านตามวันที่กรอกไว้ข้างบน</p>
+<div class="stairs"><div class="st" data-d="30" style="--n:7;--c:#FFE07A"><b>30 <em>วัน</em></b><span>ครบ 120 วัน</span></div><div class="st" data-d="90" style="--n:22;--c:#FFC21A"><b>90 <em>วัน</em></b><span>ครบ 1 ปี</span></div><div class="st" data-d="180" style="--n:45;--c:#FFA24D"><b>180 <em>วัน</em></b><span>ครบ 3 ปี</span></div><div class="st" data-d="240" style="--n:60;--c:#FF8FB1"><b>240 <em>วัน</em></b><span>ครบ 6 ปี</span></div><div class="st" data-d="300" style="--n:75;--c:#72C7FF"><b>300 <em>วัน</em></b><span>ครบ 10 ปี</span></div><div class="st" data-d="400" style="--n:100;--c:#4FDDA0"><b>400 <em>วัน</em></b><span>ครบ 20 ปี</span></div></div><div class="floor"></div></section>
+<section class="b w for-care" hidden><h2>ช่วงเปลี่ยนผ่าน 5 ปี ได้สูตรไหน</h2><p class="lead">สูตร CARE เริ่ม 1 กันยายน 2570 คนที่เริ่มรับบำนาญในช่วงนี้ สปส. คิดให้สองแบบ คือสูตรใหม่เต็มจำนวน กับสูตรผสมตามตาราง แล้วจ่ายจำนวนที่มากกว่า</p>
+<div class="mix"><div><b>1 ก.ย. 2570 – 31 ส.ค. 2571</b><i><u style="--o:100%">เดิม 100%</u></i></div><div><b>1 ก.ย. 2571 – 31 ส.ค. 2572</b><i><u style="--o:80%">เดิม 80%</u><u>ใหม่ 20%</u></i></div><div><b>1 ก.ย. 2572 – 31 ส.ค. 2573</b><i><u style="--o:60%">เดิม 60%</u><u>ใหม่ 40%</u></i></div><div><b>1 ก.ย. 2573 – 31 ส.ค. 2574</b><i><u style="--o:40%">เดิม 40%</u><u>ใหม่ 60%</u></i></div><div><b>1 ก.ย. 2574 – 31 ส.ค. 2575</b><i><u style="--o:20%">เดิม 20%</u><u>ใหม่ 80%</u></i></div></div></section>
+<section class="b w for-sev"><h2>คำถามที่ลูกจ้างถามบ่อย</h2>
+<details><summary>นายจ้างบอกว่าทำผิด เลยไม่จ่ายค่าชดเชย ได้ไหม</summary><p>ไม่จ่ายได้เฉพาะเหตุที่มาตรา 119 กำหนด เช่น ทุจริตต่อหน้าที่ ฝ่าฝืนข้อบังคับซ้ำคำเตือนเป็นหนังสือ หรือละทิ้งหน้าที่ 3 วันทำงานติดต่อกันโดยไม่มีเหตุอันสมควร <a href="../topic/sev-other/">ดูว่าศาลตัดสินอย่างไร</a></p></details>
+<details><summary>ค่าบอกกล่าวล่วงหน้า หรือค่าตกใจ คิดอย่างไร</summary><p>นายจ้างต้องแจ้งเป็นหนังสือเมื่อถึงหรือก่อนวันจ่ายค่าจ้างครั้งหนึ่ง ให้มีผลในวันจ่ายค่าจ้างครั้งถัดไป ถ้าให้ออกก่อนนั้น ต้องจ่ายค่าจ้างตั้งแต่วันที่ให้ออกจนถึงวันนั้น สัญญาทดลองงานใช้หลักเดียวกัน (มาตรา 17 และ 17/1) <a href="../topic/notice/">ดูแนวคำพิพากษา</a></p></details>
+<details><summary>จ่ายช้า ได้ดอกเบี้ยไหม</summary><p>ได้ นายจ้างต้องเสียดอกเบี้ยร้อยละ 15 ต่อปีระหว่างผิดนัด ทั้งค่าชดเชยและค่าบอกกล่าวล่วงหน้า (มาตรา 9)</p></details>
+<details><summary>เลิกจ้างไม่เป็นธรรม ได้เงินเพิ่มอีกไหม</summary><p>เรียกค่าเสียหายได้อีกก้อนหนึ่ง ศาลแรงงานกำหนดให้ตามข้อเท็จจริงของแต่ละคดี ไม่มีสูตรตายตัว จึงไม่รวมอยู่ในสลิป <a href="../topic/unfair-dismissal/">ดูแนวคำพิพากษา</a></p></details>
+<details><summary>เกษียณแล้วได้ค่าชดเชยหรือไม่</summary><p>ได้ การเกษียณอายุถือเป็นการเลิกจ้าง ได้ค่าชดเชยตามอายุงาน (มาตรา 118/1) <a href="../topic/retirement/">ดูแนวคำพิพากษา</a></p></details>
+<details><summary>ใครไม่อยู่ในเกณฑ์นี้</summary><p>ข้าราชการ ลูกจ้างของรัฐวิสาหกิจ และลูกจ้างตามสัญญาที่มีกำหนดระยะเวลาแน่นอนตามเงื่อนไขของมาตรา 118 วรรคสาม</p></details></section>
+<section class="b w for-ot" hidden><h2>เรื่องโอทีที่ควรรู้</h2>
+<details open><summary>ค่าจ้างรายชั่วโมงของคนรายเดือน คิดอย่างไร</summary><p>เอาค่าจ้างรายเดือนหารด้วย 30 แล้วหารด้วยจำนวนชั่วโมงทำงานปกติต่อวัน เช่น เดือนละ 15,000 บาท วันละ 8 ชั่วโมง เท่ากับชั่วโมงละ 62.50 บาท (มาตรา 68)</p></details>
+<details><summary>ทำงานวันหยุด ทำไมรายเดือนได้ 1 เท่า รายวันได้ 2 เท่า</summary><p>เพราะรายเดือนได้ค่าจ้างของวันหยุดนั้นอยู่แล้ว จึงจ่ายเพิ่มอีก 1 เท่า ส่วนคนที่ไม่มีสิทธิได้ค่าจ้างในวันหยุด ต้องได้ไม่น้อยกว่า 2 เท่า (มาตรา 62)</p></details>
+<details><summary>นายจ้างไม่จ่ายโอที ทำอย่างไร</summary><p>เก็บบันทึกเวลาเข้าออก ตารางกะ และสลิปเงินเดือนไว้ แล้วยื่นคำร้องต่อพนักงานตรวจแรงงาน หรือฟ้องศาลแรงงาน <a href="../topic/wd-unpaid/">ดูแนวคำพิพากษาเรื่องค้างค่าจ้าง</a></p></details></section>
+<section class="b w for-care" hidden><h2>เรื่องบำนาญที่ควรรู้</h2>
+<details open><summary>ทำไมตัวเลขสูตร CARE ยังเป็นค่าประมาณ</summary><p>สูตรนี้เอาค่าจ้างแต่ละเดือนของท่านไปเทียบกับค่าจ้างเฉลี่ยของผู้ประกันตนมาตรา 33 ทั้งระบบในเดือนเดียวกัน แล้วคิดเป็นคะแนน กฎกระทรวงให้ สปส. ประกาศค่าจ้างเฉลี่ยนี้เป็นรายเดือน แต่ยังไม่พบประกาศ หน้านี้จึงสมมติว่าค่าจ้างเฉลี่ยโตปีละร้อยละ 2 และแสดงช่วงระหว่างร้อยละ 1 ถึง 3 ไว้ให้ด้วย</p></details>
+<details><summary>สูตรเดิมกับสูตร CARE ต่างกันตรงไหน</summary><p>สูตรเดิมใช้ค่าจ้างเฉลี่ย 60 เดือนสุดท้าย คนที่ย้ายไปมาตรา 39 ช่วงท้ายจึงเหลือฐาน 4,800 บาท สูตร CARE ใช้ค่าจ้างทุกเดือนที่เคยส่ง ทั้งสองสูตรเริ่มที่ร้อยละ 20 เมื่อส่งครบ 180 เดือน ส่วนที่เกิน สูตรเดิมเพิ่มร้อยละ 1.5 ทุก 12 เดือนเต็ม สูตร CARE เพิ่มร้อยละ 0.125 ทุกเดือน</p></details>
+<details><summary>รับบำนาญอยู่แล้ว จะถูกลดไหม</summary><p>ไม่ลด คนที่รับบำนาญก่อน 1 กันยายน 2570 สปส. จะคำนวณให้ใหม่ ถ้าได้มากขึ้นจ่ายตามจำนวนใหม่ ถ้าได้น้อยลงยังได้เท่าเดิม</p></details>
+<details><summary>ส่งไม่ถึง 180 เดือน ได้อะไร</summary><p>ได้เป็นบำเหน็จ คือเงินก้อนครั้งเดียว ไม่ใช่บำนาญรายเดือน หน้านี้ยังไม่คำนวณบำเหน็จให้</p></details></section>
+<section class="b w"><h2>ส่งให้เพื่อนที่ทำงาน</h2><p class="lead">เพื่อนอาจยังไม่รู้ว่าตัวเองควรได้เท่าไร</p><p class="sh"></p>
+<p class="hint" style="margin-top:28px;max-width:52em">ตัวเลขทั้งหมดเป็นการประมาณเพื่อเตรียมตัว ไม่ใช่คำวินิจฉัย ระบบคำนวณในเครื่องของท่าน ไม่ส่งข้อมูลออกไปที่ใด อ้างอิงพระราชบัญญัติคุ้มครองแรงงาน พ.ศ. 2541 และที่แก้ไขเพิ่มเติม มาตรา 9, 17, 17/1, 61–63, 65, 67, 68, 118, 118/1, 119 และ<a href="https://ratchakitcha.soc.go.th/documents/139891.pdf">กฎกระทรวงการจ่ายประโยชน์ทดแทนในกรณีชราภาพ พ.ศ. 2569</a> ข้อ 3, 4, 7, 16, 17</p></section>
+<div class="call"><div class="w"><div><h2>ตัวเลขไม่ตรงกับที่ได้รับ</h2><p>เตรียมสัญญาจ้าง สลิปเงินเดือน และหนังสือเลิกจ้างไว้ แล้วโทรคุยกับสำนักงาน 09.30–17.30 น.</p></div><a class="go red" href="tel:0813424263">โทร 081-3424263</a></div></div>
+</div>
+</main><script src="calc.js" defer></script><script src="../share.js" defer></script>

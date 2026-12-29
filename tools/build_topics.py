@@ -37,7 +37,7 @@ def page(path,title,desc,body,ld,css=None):
 <meta property="og:image" content="{B}img/share.jpg">
 <meta property="og:locale" content="th_TH">
 <meta name="color-scheme" content="light">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700&display=swap">
+{'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&text=0123456789.,-&display=swap">' if css=='calc.css' else ''}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700{'&family=Mitr:wght@400;500;600' if css=='calc.css' else ''}&display=swap">
 {f'<link rel="stylesheet" href="{css}">' if css else '<style>'+CSS+'</style>'}
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace('</','<\\/')}</script>
 </head>
@@ -84,7 +84,7 @@ for g in TAX:
     k=[t for t in items if t['g']==g['g']]
     if k: gs.append(f'<h2 class="s">{e(g["g"])}</h2><ul class="t">'+''.join(f'<li><a href="{t["id"]}/">{e(T(t))}</a> <span class="m">{len(t["c"])} เรื่อง</span></li>' for t in k)+'</ul>')
 page('topic','รวมประเด็นคดีแรงงาน เลิกจ้าง ค่าชดเชย ค่าจ้าง สหภาพแรงงาน | คลังคำพิพากษาคดีแรงงาน',f'สารบัญคำพิพากษาคดีแรงงาน {len(C):,} เรื่อง แยกตามประเด็น {len(items)} ประเด็น เช่น เลิกจ้างไม่เป็นธรรม ค่าชดเชย ค่าล่วงเวลา ย้ายงาน และสหภาพแรงงาน',f'<header><div class="w"><a href="../">คลังคำพิพากษาคดีแรงงาน</a><h1>รวมประเด็นคดีแรงงาน</h1><p>เลือกประเด็นที่ตรงกับปัญหาของท่าน เพื่ออ่านสรุปแนวคำพิพากษา</p></div></header><main class="w">'+''.join(gs)+ARTS+'</main>',{"@context":"https://schema.org","@type":"CollectionPage","name":"รวมประเด็นคดีแรงงาน","inLanguage":"th","url":B+'topic/',"publisher":ORG})
-page('calc','คำนวณค่าชดเชยเลิกจ้าง ค่าบอกกล่าวล่วงหน้า และโอที ตามกฎหมายแรงงาน','คำนวณค่าชดเชยเลิกจ้างตามมาตรา 118 สินจ้างแทนการบอกกล่าวล่วงหน้า และค่าล่วงเวลา ใช้ฟรี ไม่ต้องสมัคร พร้อมตารางอัตราค่าชดเชยและแนวคำพิพากษา',open('tools/calc_body.html',encoding='utf8').read(),{"@context":"https://schema.org","@type":"WebApplication","name":"คำนวณค่าชดเชยเลิกจ้างและค่าล่วงเวลา","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"th","url":B+'calc/',"offers":{"@type":"Offer","price":"0","priceCurrency":"THB"},"publisher":ORG},css='../page.css')
+page('calc','คำนวณค่าชดเชยเลิกจ้าง โอที และบำนาญประกันสังคมสูตร CARE | ทนายความคดีแรงงาน','คำนวณค่าชดเชยเลิกจ้างตามมาตรา 118 ค่าบอกกล่าวล่วงหน้า ค่าล่วงเวลา และบำนาญชราภาพประกันสังคมสูตร CARE เทียบสูตรเดิม ใช้ฟรี ไม่ต้องสมัคร',open('tools/calc_body.html',encoding='utf8').read(),{"@context":"https://schema.org","@type":"WebApplication","name":"คำนวณค่าชดเชยเลิกจ้าง โอที และบำนาญประกันสังคม","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"th","url":B+'calc/',"offers":{"@type":"Offer","price":"0","priceCurrency":"THB"},"publisher":ORG},css='calc.css')
 # ลิงก์ในหน้าแรก (Google ตามไปได้โดยไม่ต้องรันสคริปต์)
 a,b='<!--topics-->','<!--/topics-->'
 blk=a+'<section class="topiclinks" aria-label="อ่านตามประเด็น"><div class="wrap"><h2>อ่านสรุปตามประเด็น</h2><p>'+' · '.join(f'<a href="topic/{t["id"]}/">{e(T(t))}</a>' for t in sorted((x for x in items if x['id'] in POP),key=lambda x:POP.index(x['id'])))+f' · <a href="topic/"><b>ดูครบ {len(items)} ประเด็น</b></a></p><p><a href="calc/"><b>คำนวณค่าชดเชยและค่าล่วงเวลา</b></a> · <a href="case/"><b>คำพิพากษาทั้งหมดเรียงตามปี</b></a></p></div></section>'+b
