@@ -1,7 +1,7 @@
 """สร้างหน้าแยกรายเรื่อง case/<slug>/ สารบัญรายปี และ case/pick.json (เรื่องสำหรับ "ลองเดาก่อน") เรียกจาก build_topics.py"""
 import re,os,json,shutil,math
 KS={'ฎ':'sc','ร':'spc-r','วร':'spc-wr'}
-PAL=['#FFC21A','#72C7FF','#4FDDA0','#FF8FB1','#FFA24D','#B9A5FF','#FFE07A']
+PAL=['#FFE45C','#8FBFFF','#7FE7F5','#FF9BD8','#FF8E72','#C3ACFF','#FFC7A6']
 HD='<div class="hd"><div class="w"><a href="https://www.thanaiphorn.com/">สำนักงานทนายความพรนารายณ์และเพื่อน</a><a href="{r}">ค้นหา</a><a href="{r}case/">ฎีกาตามปี</a><a href="{r}topic/">ตามประเด็น</a><a href="{r}calc/">คำนวณเงิน</a></div></div>'
 CALL='<div class="call"><div class="w"><div><h2>เรื่องของท่านคล้ายคดีนี้ไหม</h2><p>ศาลตัดสินตามข้อเท็จจริงของแต่ละคดี เล่าเรื่องของท่านให้สำนักงานฟังได้ 09.30–17.30 น.</p></div><a class="go red" href="tel:0813424263">โทร 081-3424263</a></div></div>'
 hd=lambda r:HD.replace('{r}',r)
@@ -63,9 +63,9 @@ def build(C,items,page,e,name,yr,T,B,ORG,GC,POP):
         body=f'{hd("../../")}<header style="--c:{yc[y]}"><div class="w"><a href="../">ทุกปี</a><h1>ฎีกาแรงงาน ปี {y}</h1><p>{len(v)} คดีที่ศาลตัดสินแล้ว เลือกหมวดที่ตรงกับเรื่องของท่าน แล้วกดอ่านได้เลย</p></div></header><main><div class="w">{ch}<ul class="l" id="ls">'+''.join(li(c,'../') for c in v)+f'</ul><h2 class="s">หยิบปีอื่นมาอ่าน</h2>{yn("../")}</div>{CALL}</main><script src="../../read.js" defer></script>'
         page(f'case/{y}',f'ฎีกาแรงงาน ปี {y} สรุป {len(v)} เรื่อง | คลังคำพิพากษาคดีแรงงาน',f'รวมคำพิพากษาศาลฎีกาและศาลอุทธรณ์คดีชำนัญพิเศษ คดีแรงงาน ปี {y} จำนวน {len(v)} เรื่อง พร้อมสรุปหลักกฎหมายและลิงก์เอกสารอ้างอิง',body,{"@context":"https://schema.org","@type":"CollectionPage","name":f"คำพิพากษาคดีแรงงาน ปี {y}","inLanguage":"th","url":f"{B}case/{y}/","publisher":ORG},css='../../page.css'); Y.append(f'case/{y}/')
     mx=math.sqrt(max(ct.values())); sp=lambda n,a,b:round(a+(b-a)*math.sqrt(n)/mx)
-    shelf='<ul class="shelf">'+''.join(f'<li><a class="sp" href="{y}/" style="--c:{yc[y]};--w:{sp(ct[y],50,118)}px;--h:{sp(ct[y],176,300)}px" aria-label="ปี {y} มี {ct[y]} คดี"><b>{y}</b><span>{ct[y]}<br>คดี</span></a></li>' for y in ys)+'</ul>'
+    shelf='<ul class="shelf">'+''.join(f'<li><a class="sp" href="{y}/" style="--c:{yc[y]};--h:{sp(ct[y],84,196)}px" aria-label="ปี {y} มี {ct[y]} คดี"><b>{y}</b><span>{ct[y]} คดี</span></a></li>' for y in ys)+'</ul>'
     pop='<ul class="t">'+''.join(f'<li><a style="--c:{GC[TP[t]["g"]]}" href="../topic/{t}/">{e(T(TP[t]))}<small>{len(TP[t]["c"])} คดี</small></a></li>' for t in POP if t in TP)+'</ul>'
-    body=f'''{hd('../')}<header><div class="w"><h1><span>ฎีกาแรงงาน</span> <span>หยิบปีไหนมาอ่านก็ได้</span></h1><p>{len(C):,} คดีที่ศาลตัดสินแล้ว สรุปให้อ่านจบในหนึ่งนาที เล่มยิ่งหนา ปีนั้นยิ่งมีคดีมาก</p></div></header>
+    body=f'''{hd('../')}<header><div class="w"><h1><span>ฎีกาแรงงาน</span> <span>หยิบปีไหนมาอ่านก็ได้</span></h1><p>{len(C):,} คดีที่ศาลตัดสินแล้ว สรุปให้อ่านจบในหนึ่งนาที เล่มยิ่งสูง ปีนั้นยิ่งมีคดีมาก</p></div></header>
 <main><div class="w">{shelf}</div>
 <section class="guess" id="guess" hidden><div class="w"><h2>ลองเดาก่อน ศาลตัดสินอย่างไร</h2><p class="t" id="gf"></p><div class="an" id="ga" hidden></div><div><button type="button" class="go" id="gs">เฉลย ศาลว่าอย่างไร</button><button type="button" class="go s" id="gn">ขอเรื่องอื่น</button></div></div></section>
 <div class="w"><h2 class="s">เลือกจากเรื่องที่เจออยู่</h2><p class="lead">ประเด็นที่ลูกจ้างและนายจ้างขึ้นศาลกันบ่อย</p>{pop}<p><a href="../topic/">ดูทุกประเด็น</a></p></div>{CALL}</main><script src="../read.js" defer></script>'''

@@ -44,7 +44,7 @@ def page(path,title,desc,body,ld,css=None):
 <meta property="og:image" content="{B}img/share.jpg">
 <meta property="og:locale" content="th_TH">
 <meta name="color-scheme" content="light">
-{'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&text=0123456789.,-%2F&display=swap">' if css else ''}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700{'&family=Mitr:wght@400;500;600' if css else ''}&display=swap">
+{'' if css else ''}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700{'&family=Anuphan:wght@500;600;700' if css else ''}&display=swap">
 {f'<link rel="stylesheet" href="{css}">' if css else '<style>'+CSS+'</style>'}
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace('</','<\\/')}</script>
 </head>
