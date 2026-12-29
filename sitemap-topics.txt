@@ -101,9 +101,7 @@ https://thanaiphornarai.github.io/deka/case/2543/
 https://thanaiphornarai.github.io/deka/case/2542/
 https://thanaiphornarai.github.io/deka/case/2541/
 https://thanaiphornarai.github.io/deka/case/2536/
-https://thanaiphornarai.github.io/deka/case/2534/
 https://thanaiphornarai.github.io/deka/case/2532/
-https://thanaiphornarai.github.io/deka/case/2529/
 https://thanaiphornarai.github.io/deka/case/2525/
 https://thanaiphornarai.github.io/deka/case/spc-r-1889-2561/
 https://thanaiphornarai.github.io/deka/case/sc-1775-2564/
@@ -2359,10 +2357,6 @@ https://thanaiphornarai.github.io/deka/case/sc-7287-2550/
 https://thanaiphornarai.github.io/deka/case/sc-7337-2549/
 https://thanaiphornarai.github.io/deka/case/sc-6026-6048-2548/
 https://thanaiphornarai.github.io/deka/case/sc-5394-5404-2547/
-https://thanaiphornarai.github.io/deka/case/sc-4888-4889-2536/
-https://thanaiphornarai.github.io/deka/case/sc-525-2534/
-https://thanaiphornarai.github.io/deka/case/sc-3477-2525/
-https://thanaiphornarai.github.io/deka/case/sc-4187-4188-2529/
 https://thanaiphornarai.github.io/deka/case/sc-6848-2548/
 https://thanaiphornarai.github.io/deka/case/spc-r-1230-2569/
 https://thanaiphornarai.github.io/deka/case/spc-r-1242-2569/

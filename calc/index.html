@@ -14,7 +14,7 @@
 <meta property="og:locale" content="th_TH">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&text=0123456789.,-%2F&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700&family=Mitr:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="calc.css">
+<link rel="stylesheet" href="calc.css?v=f48710a5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "คำนวณค่าชดเชยเลิกจ้าง โอที และบำนาญประกันสังคม", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "th", "url": "https://thanaiphornarai.github.io/deka/calc/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "THB"}, "publisher": {"@type": "LegalService", "name": "สำนักงานทนายความและที่ปรึกษากฎหมายพรนารายณ์และเพื่อน", "url": "https://www.thanaiphorn.com/", "telephone": "+66813424263"}}</script>
 </head>
 <body>
@@ -44,7 +44,9 @@
 <div><label class="l" for="oc">โอทีวันหยุด (ชั่วโมง)</label><input type="text" id="oc" inputmode="decimal" value="2"></div>
 <div><label class="l" for="hh">เวลาทำงานปกติวันละ (ชั่วโมง)</label><input type="text" id="hh" inputmode="decimal" value="8"></div>
 </form><p class="hint" style="margin-top:16px">วันหยุดที่ลูกจ้างรายวันได้ค่าจ้างอยู่แล้ว เช่น วันหยุดตามประเพณี ให้จ่ายเพิ่มอีก 1 เท่า ไม่ใช่ 2 เท่า บางตำแหน่งไม่มีสิทธิได้ค่าล่วงเวลาตามมาตรา 65</p><div class="act"><a class="go red" href="tel:0813424263">โทรปรึกษา 081-3424263</a><a class="go s" href="../topic/overtime/">แนวคำพิพากษาเรื่องโอที</a></div></div><div class="slip" id="out2" aria-live="polite"></div></div>
-<div id="p-care" role="tabpanel" aria-labelledby="t-care" class="gr" hidden><div><form id="f3"><p style="margin:0 0 14px"><b>ใส่ประวัติการส่งเงินสมทบเป็นช่วง</b> ดูได้จากแอป SSO Plus หรือเว็บไซต์ สปส. ค่าจ้างเกินเพดานระบบปรับให้เอง</p><div id="rows"></div><button type="button" class="add" id="addr">เพิ่มช่วงที่ส่งเงินสมทบ</button>
+<div id="p-care" role="tabpanel" aria-labelledby="t-care" class="gr" hidden><div><form id="f3"><div class="sso"><h3>ยังไม่รู้ประวัติของตัวเอง เปิดดูที่นี่ก่อน</h3><p><a class="go" href="https://idpeself.sso.go.th/login/" target="_blank" rel="noopener">เข้าเว็บไซต์ประกันสังคม</a><a class="go s" href="https://play.google.com/store/apps/details?id=com.sso.ssoplus&amp;hl=th" target="_blank" rel="noopener">แอป SSO Plus (Android)</a><a class="go s" href="https://apps.apple.com/th/app/sso/id6450181256" target="_blank" rel="noopener">แอป SSO Plus (iPhone)</a></p>
+<details><summary>ทำไม่เป็น ดูวิธีทีละขั้น</summary><ol><li>กด “เข้าเว็บไซต์ประกันสังคม” คนไทยกดเข้าด้วยแอป ThaiD ส่วนแรงงานข้ามชาติใช้เลขบัตรประกันสังคม 13 หลักกับรหัสผ่าน ถ้ายังไม่มีรหัสให้กด “สมัครสมาชิก”</li><li>เข้าได้แล้ว หาเมนูประวัติการชำระเงินสมทบ</li><li>จดว่าส่งเงินสมทบเดือนไหนถึงเดือนไหน และค่าจ้างช่วงนั้นเท่าไร</li><li>กลับมาหน้านี้ แล้วกรอกในช่องข้างล่าง</li></ol><p>เข้าไม่ได้หรือข้อมูลไม่ตรง โทรถามสำนักงานประกันสังคม <a href="tel:1506">1506</a></p></details>
+<p class="hint">ปุ่มทั้งสามไปยังเว็บและแอปของสำนักงานประกันสังคมโดยตรง อย่ากดลิงก์ประกันสังคมที่ส่งมาทาง SMS</p></div><p style="margin:0 0 14px"><b>ใส่ประวัติการส่งเงินสมทบเป็นช่วง</b> ค่าจ้างเกินเพดานระบบปรับให้เอง</p><div id="rows"></div><button type="button" class="add" id="addr">เพิ่มช่วงที่ส่งเงินสมทบ</button>
 <div class="f" style="margin-top:18px"><div><span class="lb">เริ่มรับบำนาญเดือน</span><div id="pen"></div><p class="hint">อายุครบ 55 ปี และออกจากประกันสังคมแล้ว</p></div><div><label class="l" for="gr">ค่าจ้างเฉลี่ยทั้งระบบโตปีละ (%)</label><input type="text" id="gr" inputmode="decimal" value="2"><p class="hint">เป็นค่าสมมติ สปส. ยังไม่ประกาศตัวเลขจริง</p></div></div></form><div class="act"><a class="go s" href="https://www.thanaiphorn.com/content.php?type=4&amp;id=952">อ่านสรุปสูตร CARE</a></div></div><div class="slip" id="out3" aria-live="polite"></div></div>
 <a class="mini" id="mini" href="#out"></a></div></div>
 <div class="ne">
@@ -72,7 +74,7 @@
 <p class="hint" style="margin-top:28px;max-width:52em">ตัวเลขทั้งหมดเป็นการประมาณเพื่อเตรียมตัว ไม่ใช่คำวินิจฉัย ระบบคำนวณในเครื่องของท่าน ไม่ส่งข้อมูลออกไปที่ใด อ้างอิงพระราชบัญญัติคุ้มครองแรงงาน พ.ศ. 2541 และที่แก้ไขเพิ่มเติม มาตรา 9, 17, 17/1, 61–63, 65, 67, 68, 118, 118/1, 119 และ<a href="https://ratchakitcha.soc.go.th/documents/139891.pdf">กฎกระทรวงการจ่ายประโยชน์ทดแทนในกรณีชราภาพ พ.ศ. 2569</a> ข้อ 3, 4, 7, 16, 17</p></section>
 <div class="call"><div class="w"><div><h2>ตัวเลขไม่ตรงกับที่ได้รับ</h2><p>เตรียมสัญญาจ้าง สลิปเงินเดือน และหนังสือเลิกจ้างไว้ แล้วโทรคุยกับสำนักงาน 09.30–17.30 น.</p></div><a class="go red" href="tel:0813424263">โทร 081-3424263</a></div></div>
 </div>
-</main><script src="calc.js" defer></script><script src="../share.js" defer></script>
+</main><script src="calc.js?v=3b607014" defer></script><script src="../share.js?v=c40673fa" defer></script>
 
 <footer><div class="w"><p><b>สำนักงานทนายความและที่ปรึกษากฎหมายพรนารายณ์และเพื่อน</b><br>75 หมู่ 2 สองคอนเหนือ ซอย 10 ถนนอดิเรกสาร ตำบลสองคอน อำเภอแก่งคอย จังหวัดสระบุรี 18110<br>โทร <a href="tel:0813424263">081-3424263</a> (09.30–17.30 น.) อีเมล <a href="mailto:pornnarai2516@gmail.com">pornnarai2516@gmail.com</a><br><a href="https://www.thanaiphorn.com/">www.thanaiphorn.com</a></p></div></footer>
 </body>

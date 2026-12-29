@@ -7,6 +7,13 @@ src=open('index.html',encoding='utf8').read()
 i=src.index('var TAX = ['); j=src.index('\n];',i)+3
 TAX=json.loads(subprocess.run(['node','-e',src[i:j]+';console.log(JSON.stringify(TAX))'],capture_output=True,text=True,check=True).stdout)
 D=json.load(open('data/cases.json',encoding='utf8')); C=D['cases']
+# เรื่องที่สำนักงานให้เอาออก (ใช้กฎหมายที่ยกเลิกแล้ว) ห้ามเพิ่มกลับ
+OUT={'3477/2525','525/2534','4187-4188/2529','4888-4889/2536'}; assert not [c for c in C if c['number'] in OUT and c['court']=='sc'],'มีเรื่องที่ให้เอาออกแล้วกลับเข้ามา'
+# ต่อเลขรุ่นท้ายไฟล์ตกแต่งและสคริปต์ เบราว์เซอร์จะได้ไม่ใช้ไฟล์เก่าที่จำไว้คู่กับหน้าใหม่
+import hashlib
+SRC={'page.css':'tools/page.css','calc.css':'calc/calc.css','calc.js':'calc/calc.js','read.js':'read.js','share.js':'share.js'}
+VER={k:hashlib.sha256(open(p,'rb').read()).hexdigest()[:8] for k,p in SRC.items()}
+def ver(h): return re.sub(r'((?:href|src)="(?:\.\./)*)(page\.css|calc\.css|calc\.js|read\.js|share\.js)"',lambda m:f'{m[1]}{m[2]}?v={VER[m[2]]}"',h)
 COURT={'sc':'คำพิพากษาศาลฎีกาที่','spc':'คำพิพากษาศาลอุทธรณ์คดีชำนัญพิเศษที่'}
 e=lambda s:html.escape(s or '',quote=True)
 T=lambda t:H.get(t['id'],t['t'])
@@ -22,7 +29,7 @@ CSS=''':root{color-scheme:only light}*{box-sizing:border-box}body{margin:0;backg
 def page(path,title,desc,body,ld,css=None):
     os.makedirs(path,exist_ok=True)
     u=B+path+'/'
-    open(path+'/index.html','w',encoding='utf8').write(f'''<!doctype html>
+    open(path+'/index.html','w',encoding='utf8').write(ver(f'''<!doctype html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
@@ -46,7 +53,7 @@ def page(path,title,desc,body,ld,css=None):
 <footer><div class="w"><p><b>สำนักงานทนายความและที่ปรึกษากฎหมายพรนารายณ์และเพื่อน</b><br>75 หมู่ 2 สองคอนเหนือ ซอย 10 ถนนอดิเรกสาร ตำบลสองคอน อำเภอแก่งคอย จังหวัดสระบุรี 18110<br>โทร <a href="tel:0813424263">081-3424263</a> (09.30–17.30 น.) อีเมล <a href="mailto:pornnarai2516@gmail.com">pornnarai2516@gmail.com</a><br><a href="https://www.thanaiphorn.com/">www.thanaiphorn.com</a></p></div></footer>
 </body>
 </html>
-''')
+'''))
 shutil.rmtree('topic',ignore_errors=True)
 import sys; sys.path.insert(0,'tools'); import build_cases as K
 shutil.copy('tools/page.css','page.css')
