@@ -2,7 +2,7 @@
 รันใหม่ทุกครั้งที่เพิ่มคำพิพากษา: python3 tools/build_topics.py"""
 import json,re,os,subprocess,html,datetime,shutil
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
-B='https://thanaiphornarai.github.io/deka/'
+B='https://deka.thanaiphorn.com/'
 src=open('index.html',encoding='utf8').read()
 i=src.index('var TAX = ['); j=src.index('\n];',i)+3
 TAX=json.loads(subprocess.run(['node','-e',src[i:j]+';console.log(JSON.stringify(TAX))'],capture_output=True,text=True,check=True).stdout)
